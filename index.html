@@ -525,7 +525,7 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
  });
  mm.add('(max-width:899px)',()=>{
   gsap.to(mws,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#mtext',start:'top 80%',end:'bottom 40%',scrub:1}});
-  procTL({scrollTrigger:{trigger:'.stage',start:'top 75%'}},false);
+  procTL({scrollTrigger:{trigger:'.stage',start:'top 75%'}},false).timeScale(2.4);
  });
  mm.add('(min-width:900px)',()=>{
   const tr=$('#ptrack'),vw=()=>document.documentElement.clientWidth,dist=()=>Math.max(0,tr.scrollWidth-vw());
