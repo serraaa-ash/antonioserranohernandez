@@ -84,7 +84,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
       <div class="ctas"><a class="btn pri mag" href="#contacto">Escríbeme</a><a class="btn mag" href="#proyectos">Ver proyectos</a></div>
     </div>
     <div class="pic" id="pic"><img src="foto.jpg" alt="Foto de Antonio Serrano con traje azul marino" width="720" height="960"><div class="tag"><i></i>Disponible para proyectos</div>
-      <span class="chip" data-d="1.4" style="left:-22%;top:10%">n8n</span><span class="chip" data-d="-1" style="right:-16%;top:26%">APIs y webhooks</span><span class="chip" data-d="1.8" style="right:-12%;bottom:30%">Webs a medida</span><span class="chip" data-d="-1.6" style="left:-14%;top:48%">IA</span></div>
+      <span class="chip" data-d="1.4" style="left:-22%;top:10%">Automatización</span><span class="chip" data-d="-1" style="right:-16%;top:26%">APIs y webhooks</span><span class="chip" data-d="1.8" style="right:-12%;bottom:30%">Webs a medida</span><span class="chip" data-d="-1.6" style="left:-14%;top:48%">IA</span></div>
   </div>
   <div class="scrollhint" aria-hidden="true"></div>
 </header>
@@ -465,8 +465,8 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
  const tl=gsap.timeline({paused:true,defaults:{ease:'expo.out'}});
  tl.from('#htitle .ch',{yPercent:115,duration:1.3,stagger:.035}).from('.role,.hero .lead,.ctas',{y:30,opacity:0,duration:1,stagger:.1},'-=.9').from('#pic',{clipPath:'inset(100% 0 0 0 round 28px)',scale:1.08,duration:1.4},'-=1.1').from('.nav',{y:-40,opacity:0,duration:1},'-=1.2');
  {const ld=$('#loader'),n={v:0};window.__lenis&&__lenis.stop();
-  gsap.to(n,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>{$('#lnum').textContent=Math.round(n.v);$('#lbar').style.transform=`scaleX(${n.v/100})`},
-   onComplete:()=>{gsap.to(ld,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut',onComplete:()=>{ld.remove();window.__lenis&&__lenis.start();ScrollTrigger.refresh()}});tl.play(0)}})}
+  const t0=performance.now(),done=()=>{gsap.to(ld,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut',onComplete:()=>{ld.remove();window.__lenis&&__lenis.start();ScrollTrigger.refresh()}});tl.play(0)};
+  const step=now=>{const v=Math.min(100,Math.floor((now-t0)*60/1000));if(v!==n.v){n.v=v;$('#lnum').textContent=v;$('#lbar').style.transform=`scaleX(${v/100})`}if(v<100)requestAnimationFrame(step);else setTimeout(done,150)};requestAnimationFrame(step)}
  ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>scrollP=s.progress});
  gsap.to('#pic',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
  const splitIn=(el,cls)=>{const out=[];const walk=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.append(' ');return}const ws=document.createElement('span');ws.className=cls==='c'?'w':'mw';if(cls==='c'){[...w].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;ws.append(s);out.push(s)})}else{ws.textContent=w;out.push(ws)}fr.append(ws)});n.replaceWith(fr)}else if(n.nodeType===1&&n.tagName!=='BR')walk(n)})};walk(el);return out};
