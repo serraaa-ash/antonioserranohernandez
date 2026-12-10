@@ -154,7 +154,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 @media(max-width:899px){.ptrack{width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.pc,.pnext{width:auto}}
 </style>
 <section class="band" id="proyectos">
-  <div class="wrap shead"><h2 class="rv">Proyectos</h2><p class="lead rv">Trabajos para clientes, proyectos personales y cosas de clase. Cada vez que termine algo nuevo, aparecerá aquí.</p></div>
+  <div class="wrap shead"><h2 class="rv">Proyectos</h2><p class="lead rv">Trabajos para clientes y proyectos personales. Cada vez que termine algo nuevo, aparecerá aquí.</p></div>
   <div class="pwrap"><div class="ptrack" id="ptrack"></div></div>
 </section>
 
@@ -323,10 +323,10 @@ if(window.THREE){
    float n(vec3 p){return sin(p.x*2.1+t*.6)*sin(p.y*2.7+t*.5)*sin(p.z*2.3+t*.7);}
    void main(){vec3 p=position;float d=n(p*1.3)+.5*n(p*2.6+3.);float md=distance(normalize(p).xy,m*1.2);
     p*=1.65+d*.22+smoothstep(.9,0.,md)*.35;vA=.35+.65*smoothstep(-.6,.9,d);
-    vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(1.4+r*2.2)*px*(5./-mv.z);gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;vec3 c=mix(vec3(.17,.42,1.),vec3(.61,.76,1.),vA);gl_FragColor=vec4(c,(1.-d*2.)*vA);}`});
+    vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(2.2+r*3.2)*px*(5./-mv.z);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;vec3 c=mix(vec3(.17,.42,1.),vec3(.61,.76,1.),vA);gl_FragColor=vec4(c,min(1.,(1.-d*2.)*vA*1.5));}`});
  const P=new THREE.Points(G,M);S.add(P);
- const W=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6,2)),new THREE.LineBasicMaterial({color:0x2b6cff,transparent:true,opacity:.12}));S.add(W);
+ const W=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6,2)),new THREE.LineBasicMaterial({color:0x2b6cff,transparent:true,opacity:.2}));S.add(W);
  const grp=new THREE.Group();grp.add(P,W);S.add(grp);
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;grp.position.x=w>860?1.6:0;grp.position.y=w>860?0:1.2;C.updateProjectionMatrix()};
  const ro=new ResizeObserver(size);ro.observe(cv);size();
