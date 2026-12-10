@@ -30,7 +30,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 </head>
 <body>
 <style>
-#loader{position:fixed;inset:0;z-index:300;background:#020309;display:grid;place-content:center;gap:22px;clip-path:inset(0 0 0 0)}
+#loader{position:fixed;inset:0;z-index:300;contain:strict;background:#020309;display:grid;place-content:center;gap:22px;clip-path:inset(0 0 0 0)}
 .lw{display:flex;align-items:baseline;gap:18px;font:800 clamp(64px,12vw,150px)/1 Sora,sans-serif;letter-spacing:-.04em}
 .lw b{color:var(--blue);text-shadow:0 0 40px rgba(43,108,255,.7)}.lw span{color:transparent;-webkit-text-stroke:1.5px var(--ice);font-variant-numeric:tabular-nums;min-width:3ch}
 .lbar{height:2px;background:var(--line);overflow:hidden}.lbar i{display:block;height:100%;background:var(--ice);transform-origin:0 50%;transform:scaleX(0)}
@@ -429,6 +429,7 @@ $('#dreset').addEventListener('click',()=>{if(busy)return;PRODS.forEach(p=>p.s=p
 /* Escena 3D procedural */
 const mouse={x:0,y:0};let scrollP=0;
 addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight*2-1)});
+window.__glPause=!!document.getElementById('loader');
 if(window.THREE){
  const cv=$('#gl'),mob=innerWidth<760;
  const R=new THREE.WebGLRenderer({canvas:cv,antialias:!mob,alpha:true,powerPreference:'high-performance'});
@@ -452,7 +453,8 @@ if(window.THREE){
  const ro=new ResizeObserver(size);ro.observe(cv);size();
  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
  const clk=new THREE.Clock();
- const tick=()=>{requestAnimationFrame(tick);if(!vis)return;const t=RM?0:clk.getElapsedTime();U.t.value=t;U.m.value.lerp(new THREE.Vector2(mouse.x,mouse.y),.06);
+ R.compile(S,C);R.render(S,C);
+ const tick=()=>{requestAnimationFrame(tick);if(!vis||window.__glPause)return;const t=RM?0:clk.getElapsedTime();U.t.value=t;U.m.value.lerp(new THREE.Vector2(mouse.x,mouse.y),.06);
   grp.rotation.y=t*.08+mouse.x*.25+scrollP*2.2;grp.rotation.x=mouse.y*.15+scrollP*.8;grp.scale.setScalar(1+scrollP*.5);R.render(S,C)};tick();
 }
 
@@ -465,8 +467,8 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
  const tl=gsap.timeline({paused:true,defaults:{ease:'expo.out'}});
  tl.from('#htitle .ch',{yPercent:115,duration:1.3,stagger:.035}).from('.role,.hero .lead,.ctas',{y:30,opacity:0,duration:1,stagger:.1},'-=.9').from('#pic',{clipPath:'inset(100% 0 0 0 round 28px)',scale:1.08,duration:1.4},'-=1.1').from('.nav',{y:-40,opacity:0,duration:1},'-=1.2');
  {const ld=$('#loader'),n={v:0};window.__lenis&&__lenis.stop();
-  const t0=performance.now(),done=()=>{gsap.to(ld,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut',onComplete:()=>{ld.remove();window.__lenis&&__lenis.start();ScrollTrigger.refresh()}});tl.play(0)};
-  const step=now=>{const v=Math.min(100,Math.floor((now-t0)*60/1000));if(v!==n.v){n.v=v;$('#lnum').textContent=v;$('#lbar').style.transform=`scaleX(${v/100})`}if(v<100)requestAnimationFrame(step);else setTimeout(done,150)};requestAnimationFrame(step)}
+  let t0=0;const done=()=>{window.__glPause=false;gsap.to(ld,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut',onComplete:()=>{ld.remove();window.__lenis&&__lenis.start();ScrollTrigger.refresh()}});tl.play(0)};
+  const step=now=>{if(!t0)t0=now;const v=Math.min(100,Math.floor((now-t0)*60/1000));if(v!==n.v){n.v=v;$('#lnum').textContent=v;$('#lbar').style.transform=`scaleX(${v/100})`}if(v<100)requestAnimationFrame(step);else setTimeout(done,150)};const go=()=>requestAnimationFrame(()=>requestAnimationFrame(step));Promise.race([Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}))]),new Promise(r=>setTimeout(r,3000))]).then(go)}
  ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>scrollP=s.progress});
  gsap.to('#pic',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
  const splitIn=(el,cls)=>{const out=[];const walk=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.append(' ');return}const ws=document.createElement('span');ws.className=cls==='c'?'w':'mw';if(cls==='c'){[...w].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;ws.append(s);out.push(s)})}else{ws.textContent=w;out.push(ws)}fr.append(ws)});n.replaceWith(fr)}else if(n.nodeType===1&&n.tagName!=='BR')walk(n)})};walk(el);return out};
