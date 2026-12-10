@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antonio Serrano · Webs y automatización</title>
+<meta name="claude:search" content="Portfolio profesional de un desarrollador que hace páginas web para pymes, automatización de procesos de compra y backend. Muestra servicios, proyectos en un carrusel horizontal, trayectoria y un apartado de contacto por correo. Estética negra con azul eléctrico, fondo 3D animado y movimiento al hacer scroll. Web personal, portfolio de freelance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante y técnico, seguro, cercano en primera persona
+   IDEA: un panel de control nocturno: la web se comporta como una consola que se enciende
+   PICTURE: orbe 3D procedural de partículas azules que respira, reacciona al cursor y gira con el scroll
+   COLOUR and TYPE: negro #04050a, azul eléctrico #2b6cff, hielo #9cc3ff; Sora para títulos, Manrope para texto
+   LAYOUT: hero a pantalla completa, servicios en rejilla, proyectos en scroll horizontal fijado, trayectoria y contacto grande */
+:root{color-scheme:dark;--bg:#04050a;--bg2:#0a0d18;--ink:#eef2ff;--mut:#9aa3bd;--blue:#2b6cff;--ice:#9cc3ff;--line:rgba(156,195,255,.14);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background-color .6s}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,56px);font-weight:700;letter-spacing:-.02em}
+a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:none;color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer;transition:background .3s,border-color .3s,box-shadow .3s}
+.btn.pri{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 0 rgba(43,108,255,.5)}.btn.pri:hover{box-shadow:0 0 36px 4px rgba(43,108,255,.45)}.btn:hover{border-color:var(--ice)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px);background:linear-gradient(var(--bg),rgba(4,5,10,0));backdrop-filter:blur(6px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px Sora,sans-serif}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);font-size:14px;box-shadow:0 0 20px rgba(43,108,255,.6)}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:500;transition:color .3s,background .3s}
+.nav ul a:hover{color:var(--ink);background:rgba(43,108,255,.12)}
+@media(max-width:760px){.nav ul li:not(:last-child){display:none}.logo span{display:none}}
+</style>
+<nav class="nav">
+  <a class="logo" href="#inicio"><b>AS</b><span>Antonio Serrano</span></a>
+  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a class="btn pri" href="#contacto" style="color:#fff">Contacto</a></li></ul>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px max(5vw,18px) 60px;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:1;pointer-events:none}
+.hgrid{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ch{display:inline-block}
+.hero h1 .ln:last-child{color:transparent;-webkit-text-stroke:1.5px var(--ice)}
+.role{font:500 clamp(18px,2vw,22px) Sora,sans-serif;color:var(--ice);margin:22px 0 14px}
+.hero .lead{margin:0 0 30px}.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pic{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:3/4;border-radius:28px;padding:2px;background:linear-gradient(160deg,var(--blue),rgba(156,195,255,.1) 45%,var(--blue));box-shadow:0 30px 80px -20px rgba(43,108,255,.55)}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;filter:saturate(.9) contrast(1.05)}
+.pic .tag{position:absolute;left:-18px;bottom:28px;padding:10px 16px;border-radius:14px;background:rgba(10,13,24,.82);border:1px solid var(--line);backdrop-filter:blur(10px);font:500 14px Manrope,sans-serif;display:flex;gap:8px;align-items:center}
+.pic .tag i{width:9px;height:9px;border-radius:50%;background:#3dff9a;box-shadow:0 0 10px #3dff9a}
+.scrollhint{position:absolute;z-index:2;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:1.5px solid var(--line);border-radius:20px}
+.scrollhint::before{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ice);animation:sh 1.8s var(--ease) infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.pic{width:min(78%,320px);order:-1}.pic .tag{left:50%;translate:-50% 0;bottom:-16px;white-space:nowrap}.scrollhint{display:none}}
+</style>
+<header class="hero" id="inicio">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hgrid">
+    <div>
+      <h1 id="htitle"><span class="ln">Antonio</span><span class="ln">Serrano</span></h1>
+      <p class="role">Webs y automatización para pymes</p>
+      <p class="lead">Hago páginas web a medida y automatizo procesos de compra para que tu negocio funcione mejor y pierdas menos tiempo en tareas repetitivas. También me encargo del backend: APIs, bases de datos e integraciones.</p>
+      <div class="ctas"><a class="btn pri mag" href="#contacto">Escríbeme</a><a class="btn mag" href="#proyectos">Ver proyectos</a></div>
+    </div>
+    <div class="pic" id="pic"><img src="foto.jpg" alt="Foto de Antonio Serrano con traje azul marino" width="720" height="960"><div class="tag"><i></i>Disponible para proyectos</div></div>
+  </div>
+  <div class="scrollhint" aria-hidden="true"></div>
+</header>
+
+<style>
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg2)}
+.mtrack{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font:500 clamp(18px,2.2vw,26px) Sora,sans-serif;color:var(--mut)}
+.mtrack span{display:flex;align-items:center;gap:44px;white-space:nowrap}.mtrack span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.marq:hover .mtrack{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-label="Tecnologías con las que trabajo"><div class="mtrack" id="mtrack"></div></div>
+
+<style>
+.shead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{--mx:50%;--my:50%;position:relative;padding:32px 28px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(43,108,255,.22),transparent 60%);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(43,108,255,.5)}.card:hover::before{opacity:1}
+.card svg{width:46px;height:46px;margin-bottom:26px;position:relative}
+.card h3{font-size:22px;font-weight:700;margin-bottom:12px;position:relative}.card p{color:var(--mut);margin:0;position:relative}
+</style>
+<section class="band" id="servicios"><div class="wrap">
+  <div class="shead"><h2 class="rv">Lo que puedo hacer<br>por tu negocio</h2><p class="lead rv">Me cuentas cómo trabajas y buscamos juntos qué tiene sentido digitalizar. Sin tecnicismos y sin pagar por cosas que no vas a usar.</p></div>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<style>
+#proyectos{padding-bottom:clamp(40px,6vw,80px)}
+.pwrap{overflow:hidden}
+.ptrack{display:flex;gap:22px;padding:0 max(5vw,18px);width:max-content}
+.pc{position:relative;width:min(84vw,430px);flex:none;border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s}
+.pc:hover{border-color:rgba(43,108,255,.55)}
+.pv{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 30% 20%,#11214d,#060914 70%);overflow:hidden}
+.pv svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--ease)}.pc:hover .pv svg{transform:scale(1.06)}
+.pb{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.st{font-size:13px;color:var(--ice)}.pb h3{font-size:24px;font-weight:700}.pb p{margin:0;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.tags span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.pl{align-self:flex-start;font-weight:700;color:var(--ice);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(156,195,255,.35)}.pl:hover{border-color:var(--ice)}
+.pnext{width:min(84vw,360px);flex:none;border-radius:24px;border:1px dashed rgba(156,195,255,.3);display:grid;place-content:center;text-align:center;padding:30px;gap:10px;color:var(--mut)}
+.pnext b{font:700 26px Sora,sans-serif;color:var(--ink)}
+@media(max-width:899px){.ptrack{width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.pc,.pnext{width:auto}}
+</style>
+<section class="band" id="proyectos">
+  <div class="wrap shead"><h2 class="rv">Proyectos</h2><p class="lead rv">Trabajos para clientes, proyectos personales y cosas de clase. Cada vez que termine algo nuevo, aparecerá aquí.</p></div>
+  <div class="pwrap"><div class="ptrack" id="ptrack"></div></div>
+</section>
+
+<style>
+#sobre-mi .ab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px)}
+.ab p{color:var(--mut);font-size:17px}.ab p strong{color:var(--ink);font-weight:700}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 34px 30px}.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:0 0 12px rgba(43,108,255,.7)}
+.tl time{font-size:13px;color:var(--ice)}.tl h3{font-size:20px;font-weight:700;margin:4px 0 6px}.tl p{margin:0;font-size:16px}
+.extra{margin-top:28px;padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:rgba(43,108,255,.05)}
+.extra h3{font-size:16px;margin-bottom:10px}.extra ul{margin:0;padding-left:18px;color:var(--mut)}
+@media(max-width:860px){#sobre-mi .ab{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sobre-mi"><div class="wrap ab">
+  <div>
+    <h2 class="rv">Sobre mí</h2>
+    <p class="rv">Soy de Sevilla y vengo del mundo comercial: estudié Actividades Comerciales e hice prácticas de cara al público, así que sé lo que necesita un negocio pequeño para vender. Ahora estoy en el <strong>Grado Superior de DAM</strong> y en un <strong>máster de Inteligencia Artificial y Big Data</strong>.</p>
+    <p class="rv">Lo que más me gusta es juntar las dos cosas: entender cómo funciona una empresa y montarle la parte técnica para que vaya sola. Hablo español e inglés (B1, y entiendo bastante más), que pude practicar en mis prácticas en Irlanda.</p>
+    <div class="extra rv"><h3>Otros trabajos de clase</h3><ul><li>Estudio del SGBD Microsoft SQL Server</li><li>Comparativa de IDEs para Java: IntelliJ IDEA frente a Eclipse</li></ul></div>
+  </div>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.ct{text-align:center;position:relative;overflow:hidden}
+.ct::before{content:"";position:absolute;left:50%;top:50%;width:min(900px,120vw);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,rgba(43,108,255,.28),transparent 62%);pointer-events:none}
+.ct .wrap{position:relative}.ct h2{font-size:clamp(44px,9vw,120px);font-weight:800;letter-spacing:-.04em}
+.ct .lead{margin:22px auto 34px}
+.mail{display:inline-block;font:700 clamp(20px,3.6vw,40px) Sora,sans-serif;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(90deg,var(--ink),var(--ice),var(--blue),var(--ink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1s var(--ease)}
+.mail:hover{background-position:100% 0}
+.ct .ctas{justify-content:center;margin-top:34px}
+#copied{display:block;min-height:24px;margin-top:12px;color:#3dff9a;font-size:14px}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:14px}
+footer a{text-decoration:none}footer a:hover{color:var(--ice)}
+</style>
+<section class="band ct" id="contacto"><div class="wrap">
+  <h2 class="rv">¿Hablamos?</h2>
+  <p class="lead rv">Si tienes un negocio y quieres una web nueva, automatizar pedidos o conectar tus herramientas, escríbeme y te respondo lo antes posible.</p>
+  <a class="mail" href="mailto:antoniosh0411@gmail.com">antoniosh0411@gmail.com</a>
+  <div class="ctas"><a class="btn pri mag" href="mailto:antoniosh0411@gmail.com?subject=Quiero%20hablar%20de%20un%20proyecto">Enviar un correo</a><button class="btn mag" id="copy" type="button">Copiar correo</button><a class="btn mag" href="https://github.com/serraaa-ash" target="_blank" rel="noopener">GitHub</a></div>
+  <span id="copied" role="status"></span>
+</div></section>
+<footer><span>© <span id="yr"></span> Antonio Serrano · Sevilla</span><a href="#inicio">Volver arriba ↑</a></footer>
+
+<style>
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--ice);border-radius:50%;pointer-events:none;z-index:99;opacity:0;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s;mix-blend-mode:difference}
+.cur.on{opacity:1}.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(156,195,255,.15)}
+@media(pointer:coarse){.cur{display:none}}
+</style>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const STACK=['HTML','CSS','JavaScript','Java','SQL Server','n8n','Docker','APIs REST','Webhooks','Git y GitHub','Vapi','IA generativa','ffmpeg','IntelliJ'];
+$('#mtrack').innerHTML=[...STACK,...STACK].map(t=>`<span>${esc(t)}</span>`).join('');
+
+const IC={
+ web:'<rect x="5" y="9" width="38" height="30" rx="5" stroke="#9cc3ff" stroke-width="2"/><path d="M5 17h38" stroke="#9cc3ff" stroke-width="2"/><circle cx="11" cy="13" r="1.6" fill="#2b6cff"/><circle cx="16" cy="13" r="1.6" fill="#2b6cff"/><rect x="11" y="23" width="14" height="10" rx="2" fill="#2b6cff"/><path d="M29 24h8M29 29h6" stroke="#9cc3ff" stroke-width="2" stroke-linecap="round"/>',
+ auto:'<circle cx="12" cy="12" r="5" stroke="#9cc3ff" stroke-width="2"/><circle cx="36" cy="24" r="5" fill="#2b6cff"/><circle cx="12" cy="36" r="5" stroke="#9cc3ff" stroke-width="2"/><path d="M17 13c9 1 12 5 14 9M17 35c9-1 12-5 14-9" stroke="#9cc3ff" stroke-width="2" fill="none"/>',
+ back:'<ellipse cx="24" cy="11" rx="14" ry="5" stroke="#9cc3ff" stroke-width="2"/><path d="M10 11v13c0 3 6 5 14 5s14-2 14-5V11M10 24v13c0 3 6 5 14 5s14-2 14-5V24" stroke="#9cc3ff" stroke-width="2" fill="none"/><circle cx="33" cy="21" r="2" fill="#2b6cff"/><circle cx="33" cy="34" r="2" fill="#2b6cff"/>',
+ ia:'<rect x="9" y="14" width="30" height="22" rx="8" stroke="#9cc3ff" stroke-width="2"/><circle cx="18" cy="25" r="3" fill="#2b6cff"/><circle cx="30" cy="25" r="3" fill="#2b6cff"/><path d="M24 14V7M20 6h8M5 22v6M43 22v6" stroke="#9cc3ff" stroke-width="2" stroke-linecap="round"/>'
+};
+const SERV=[
+ {i:'web',t:'Webs a medida para pymes',d:'Webs modernas, rápidas y que se ven bien en móvil, tablet y ordenador. Tú me cuentas tu negocio y yo me encargo del resto.'},
+ {i:'auto',t:'Automatización de compras',d:'Flujos con n8n que conectan pedidos, stock, avisos y facturas, para que lo que ahora haces a mano pase solo.'},
+ {i:'back',t:'Backend e integraciones',d:'APIs, webhooks y bases de datos SQL. Conecto las herramientas que ya usas para que se pasen la información entre ellas.'},
+ {i:'ia',t:'Asistentes con IA',d:'Asistentes de voz o de chat que atienden a tus clientes, responden dudas y apuntan peticiones aunque estés ocupado.'}
+];
+$('#sgrid').innerHTML=SERV.map(s=>`<article class="card rvc"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true">${IC[s.i]}</svg><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></article>`).join('');
+
+/* Para añadir un proyecto nuevo: un objeto más en este array */
+const PROJ=[
+ {v:'voz',t:'Asistente de voz para reservas',s:'Propuesta para un restaurante de Sevilla',d:'Un asistente que coge las llamadas y toma reservas solo. Lo estoy montando con Vapi y n8n: un webhook recibe la llamada, se entiende lo que pide el cliente, se mira si hay mesa y se apunta la reserva.',tags:['n8n','Vapi','Webhooks','IA']},
+ {v:'web',t:'Webs para negocios locales',s:'En marcha · Sevilla y Dos Hermanas',d:'Hago webs para negocios que todavía no tienen. Ya he mandado la primera demo a una empresa de desatascos de Sevilla. La web es del cliente y, si quiere, yo me encargo de mantenerla.',tags:['HTML','CSS','JavaScript','Diseño responsive']},
+ {v:'drive',t:'Spain Drive',s:'Proyecto personal · Simulador 3D',d:'Empezó como un simulador para conducir por las calles de Nervión y ya incluye Chiclana: eliges el mapa antes de empezar. La idea es llegar a toda España, con GPS y buscador de calles.',tags:['3D','JavaScript','Mapas']},
+ {v:'guitar',t:'Web de guitarra española y flamenca',s:'Proyecto integrador · Lenguajes de Marcas',d:'Una web que voy ampliando durante todo el curso. Va de guitarra española y flamenca, que es lo que toco en mi tiempo libre.',tags:['HTML','CSS','GitHub'],url:'https://github.com/serraaa-ash/Proyecto-Integrador-LM-2026'},
+ {v:'mirror',t:'Túnel del terror',s:'Trabajo en grupo · LMSGI',d:'Una sala tipo escape room hecha en HTML entre varios compañeros, trabajando con GitHub. A mí me tocaron los retos 7 y 8 de la sala del espejo.',tags:['HTML','JavaScript','Git'],url:'https://github.com/Zombneitor123/Tunel-del-terror-sala-en-HTML'},
+ {v:'data',t:'Transformación digital de una carnicería',s:'Digitalización · Caso real',d:'Estudio de cómo llevar a la Industria 4.0 a Productos Cárnicos Ramona, una carnicería familiar. Es lo mismo que hago con cualquier pyme: ver qué procesos se pueden digitalizar y por dónde empezar.',tags:['Industria 4.0','Procesos','Pymes']},
+ {v:'video',t:'Producción de vídeo con IA',s:'Canales LeakRadar y Shape Decoded',d:'Llevo dos canales de YouTube. Preparo los guiones con ayuda de IA, la voz es sintética y el montaje lo automatizo con ffmpeg.',tags:['ffmpeg','ElevenLabs','IA','Automatización']}
+];
+const B='#2b6cff',I='#9cc3ff';
+const VIS={
+ voz:()=>{let r='';for(let k=0;k<34;k++){const h=8+Math.abs(Math.sin(k*.55)*Math.cos(k*.21))*90;r+=`<rect x="${40+k*9.4}" y="${125-h/2}" width="4.6" height="${h}" rx="2.3" fill="${k%5?I:B}" opacity="${.35+h/150}"/>`}return r+`<circle cx="200" cy="125" r="70" fill="none" stroke="${B}" stroke-opacity=".35"/>`},
+ web:()=>`<rect x="70" y="40" width="260" height="170" rx="12" fill="#0b1430" stroke="${I}" stroke-opacity=".4"/><path d="M70 66h260" stroke="${I}" stroke-opacity=".4"/><circle cx="86" cy="53" r="4" fill="${B}"/><circle cx="100" cy="53" r="4" fill="${I}" opacity=".5"/><rect x="90" y="84" width="120" height="14" rx="4" fill="${I}"/><rect x="90" y="106" width="90" height="8" rx="4" fill="${I}" opacity=".4"/><rect x="90" y="126" width="64" height="22" rx="11" fill="${B}"/><rect x="226" y="84" width="88" height="106" rx="8" fill="${B}" opacity=".35"/><rect x="250" y="120" width="70" height="110" rx="12" fill="#060914" stroke="${I}" stroke-opacity=".6"/><rect x="260" y="136" width="50" height="8" rx="4" fill="${I}"/><rect x="260" y="152" width="34" height="18" rx="9" fill="${B}"/>`,
+ drive:()=>{let r=`<path d="M170 40 L230 40 L360 250 L40 250Z" fill="#0b1430"/>`;for(let k=0;k<7;k++){const y=50+k*k*4.6,w=2+k*1.6;r+=`<rect x="${200-w/2}" y="${y}" width="${w}" height="${6+k*3}" fill="${I}" opacity=".8"/>`}for(let k=0;k<8;k++)r+=`<rect x="${20+k*46}" y="${30+(k%3)*12}" width="34" height="${80-(k%3)*12}" fill="${B}" opacity="${.15+(k%4)*.08}"/>`;return r+`<path d="M170 40 L40 250M230 40 L360 250" stroke="${B}" stroke-width="2"/>`},
+ guitar:()=>{let r=`<circle cx="200" cy="125" r="62" fill="#060914" stroke="${I}" stroke-opacity=".6"/><circle cx="200" cy="125" r="78" fill="none" stroke="${B}" stroke-width="3" stroke-dasharray="2 8"/>`;for(let k=0;k<6;k++)r+=`<line x1="0" y1="${100+k*10}" x2="400" y2="${100+k*10}" stroke="${k<3?I:B}" stroke-width="${.8+k*.35}" opacity=".85"/>`;return r},
+ mirror:()=>`<ellipse cx="200" cy="125" rx="72" ry="96" fill="#060914" stroke="${I}" stroke-width="3"/><ellipse cx="200" cy="125" rx="58" ry="80" fill="url(#mg)"/><defs><radialGradient id="mg" cx=".4" cy=".35"><stop offset="0" stop-color="${B}" stop-opacity=".7"/><stop offset="1" stop-color="#060914"/></radialGradient></defs><path d="M160 90l26 30-12 22 30 36" stroke="#eef2ff" stroke-width="1.5" fill="none" opacity=".7"/><circle cx="185" cy="118" r="5" fill="#eef2ff"/><circle cx="215" cy="118" r="5" fill="#eef2ff"/>`,
+ data:()=>{let r='';const v=[40,62,55,90,78,120,140];v.forEach((h,k)=>r+=`<rect x="${70+k*38}" y="${210-h}" width="24" height="${h}" rx="5" fill="${k==6?B:I}" opacity="${k==6?1:.3+k*.08}"/>`);return r+`<path d="M82 160 C140 150,180 120,226 110 S300 70,318 60" stroke="${B}" stroke-width="3" fill="none"/><circle cx="318" cy="60" r="6" fill="${B}"/>`},
+ video:()=>{let r=`<rect x="60" y="150" width="280" height="50" rx="8" fill="#0b1430"/>`;for(let k=0;k<6;k++)r+=`<rect x="${68+k*45}" y="158" width="38" height="34" rx="4" fill="${k%2?B:I}" opacity="${k%2?.7:.35}"/>`;return r+`<rect x="140" y="40" width="120" height="86" rx="12" fill="#060914" stroke="${I}" stroke-opacity=".6"/><path d="M188 66v34l28-17z" fill="${B}"/><line x1="230" y1="144" x2="230" y2="210" stroke="#eef2ff" stroke-width="2"/>`}
+};
+$('#ptrack').innerHTML=PROJ.map(p=>`<article class="pc"><div class="pv"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(VIS[p.v]||VIS.web)()}</svg></div><div class="pb"><span class="st">${esc(p.s)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.url?`<a class="pl" href="${esc(p.url)}" target="_blank" rel="noopener">Ver en GitHub ↗</a>`:''}<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('')+`<div class="pnext"><b>¿El siguiente?</b><span>Puede ser el de tu negocio.</span><a class="btn pri" href="#contacto" style="justify-self:center;margin-top:8px">Hablemos</a></div>`;
+
+const TL=[
+ {w:'Antes de DAM',t:'Grado Medio en Actividades Comerciales',d:'En las Salesianas de San Vicente, con prácticas en Baobab, una librería y juguetería.'},
+ {w:'Curso 2025-26',t:'Erasmus+ en Irlanda',d:'Tres meses de prácticas en Mr. Price gracias a una beca Erasmus+.'},
+ {w:'En curso',t:'Grado Superior en DAM',d:'Desarrollo de Aplicaciones Multiplataforma en Davante Medac Sevilla Este.'},
+ {w:'En curso',t:'Máster en IA y Big Data',d:'Inteligencia artificial, datos y automatización, que es lo que luego aplico a los proyectos.'}
+];
+$('#tl').innerHTML=TL.map(x=>`<li class="rvc"><time>${esc(x.w)}</time><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('');
+$('#yr').textContent=new Date().getFullYear();
+
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('antoniosh0411@gmail.com');$('#copied').textContent='Correo copiado'}catch(e){$('#copied').textContent='Cópialo a mano: antoniosh0411@gmail.com'}});
+$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+const fine=matchMedia('(pointer:fine)').matches,cur=$('#cur');
+if(fine&&!RM){let cx=0,cy=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on')});
+ const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
+ $$('a,button,.pc').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}
+
+/* Escena 3D procedural */
+const mouse={x:0,y:0};let scrollP=0;
+addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight*2-1)});
+if(window.THREE){
+ const cv=$('#gl'),mob=innerWidth<760;
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:!mob,alpha:true,powerPreference:'high-performance'});
+ R.setPixelRatio(Math.min(devicePixelRatio,mob?1.3:1.75));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=6.2;
+ const N=mob?4200:9000,pos=new Float32Array(N*3),rnd=new Float32Array(N);
+ for(let i=0;i<N;i++){const u=Math.random(),v=Math.random(),th=u*Math.PI*2,ph=Math.acos(2*v-1);pos.set([Math.sin(ph)*Math.cos(th),Math.sin(ph)*Math.sin(th),Math.cos(ph)],i*3);rnd[i]=Math.random()}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('r',new THREE.BufferAttribute(rnd,1));
+ const U={t:{value:0},m:{value:new THREE.Vector2()},px:{value:R.getPixelRatio()}};
+ const M=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`uniform float t,px;uniform vec2 m;attribute float r;varying float vA;
+   float n(vec3 p){return sin(p.x*2.1+t*.6)*sin(p.y*2.7+t*.5)*sin(p.z*2.3+t*.7);}
+   void main(){vec3 p=position;float d=n(p*1.3)+.5*n(p*2.6+3.);float md=distance(normalize(p).xy,m*1.2);
+    p*=1.65+d*.22+smoothstep(.9,0.,md)*.35;vA=.35+.65*smoothstep(-.6,.9,d);
+    vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(1.4+r*2.2)*px*(5./-mv.z);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;vec3 c=mix(vec3(.17,.42,1.),vec3(.61,.76,1.),vA);gl_FragColor=vec4(c,(1.-d*2.)*vA);}`});
+ const P=new THREE.Points(G,M);S.add(P);
+ const W=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6,2)),new THREE.LineBasicMaterial({color:0x2b6cff,transparent:true,opacity:.12}));S.add(W);
+ const grp=new THREE.Group();grp.add(P,W);S.add(grp);
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;grp.position.x=w>860?1.6:0;grp.position.y=w>860?0:1.2;C.updateProjectionMatrix()};
+ const ro=new ResizeObserver(size);ro.observe(cv);size();
+ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+ const clk=new THREE.Clock();
+ const tick=()=>{requestAnimationFrame(tick);if(!vis)return;const t=RM?0:clk.getElapsedTime();U.t.value=t;U.m.value.lerp(new THREE.Vector2(mouse.x,mouse.y),.06);
+  grp.rotation.y=t*.08+mouse.x*.25+scrollP*2.2;grp.rotation.x=mouse.y*.15+scrollP*.8;grp.scale.setScalar(1+scrollP*.5);R.render(S,C)};tick();
+}
+
+/* Movimiento */
+if(window.gsap&&window.ScrollTrigger&&!RM){
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();lenis.scrollTo(id,{offset:-70,duration:1.4})}}))}
+ $$('#htitle .ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<span class="ch">${esc(c)}</span>`).join('')});
+ const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+ tl.from('#htitle .ch',{yPercent:115,duration:1.3,stagger:.035}).from('.role,.hero .lead,.ctas',{y:30,opacity:0,duration:1,stagger:.1},'-=.9').from('#pic',{clipPath:'inset(100% 0 0 0 round 28px)',scale:1.08,duration:1.4},'-=1.1').from('.nav',{y:-40,opacity:0,duration:1},'-=1.2');
+ ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>scrollP=s.progress});
+ gsap.to('#pic',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ $$('.rv').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ ScrollTrigger.batch('.rvc',{start:'top 90%',onEnter:b=>gsap.from(b,{y:60,opacity:0,duration:1,ease:'back.out(1.4)',stagger:.08})});
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:900px)',()=>{const tr=$('#ptrack'),dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
+  gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#proyectos',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+  gsap.from('.pc .pv svg',{scale:1.25,stagger:.1,ease:'none',scrollTrigger:{trigger:'#proyectos',start:'top bottom',end:'top top',scrub:1}})});
+ ScrollTrigger.create({trigger:'#sobre-mi',start:'top 60%',end:'bottom 40%',onToggle:s=>document.body.style.backgroundColor=s.isActive?'#050b1f':''});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
