@@ -65,7 +65,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 .hero .lead{margin:0 0 30px}#rot{color:var(--ink)}.caret{display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.15em;background:var(--blue);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}.ctas{display:flex;gap:12px;flex-wrap:wrap}
 .pic{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:3/4;border-radius:28px;padding:2px;background:linear-gradient(160deg,var(--blue),rgba(156,195,255,.1) 45%,var(--blue));box-shadow:0 30px 80px -20px rgba(43,108,255,.55)}
 .chip{position:absolute;z-index:3;padding:9px 15px;border-radius:999px;background:rgba(10,13,24,.82);border:1px solid rgba(156,195,255,.3);font:700 13px Manrope,sans-serif;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(43,108,255,.35);animation:fl 4s ease-in-out infinite}.chip:nth-of-type(2){animation-delay:-1s}.chip:nth-of-type(3){animation-delay:-2s}.chip:nth-of-type(4){animation-delay:-3s}@keyframes fl{50%{translate:0 -12px}}
-@media(max-width:860px){.chip{font-size:12px;padding:7px 11px}}
+@media(max-width:860px){.chip{font-size:12px;padding:6px 10px}.chip:nth-of-type(1){left:-8%!important;top:6%!important}.chip:nth-of-type(2){right:-8%!important;top:30%!important}.chip:nth-of-type(3){right:-8%!important;bottom:22%!important}.chip:nth-of-type(4){left:-8%!important;top:54%!important}}
 .pic img{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;filter:saturate(.9) contrast(1.05)}
 .pic .tag{position:absolute;left:-18px;bottom:28px;padding:10px 16px;border-radius:14px;background:rgba(10,13,24,.82);border:1px solid var(--line);backdrop-filter:blur(10px);font:500 14px Manrope,sans-serif;display:flex;gap:8px;align-items:center}
 .pic .tag i{width:9px;height:9px;border-radius:50%;background:#3dff9a;box-shadow:0 0 10px #3dff9a}
@@ -192,6 +192,9 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 .toast{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(238,242,255,.96);color:#0a0f22;font:700 clamp(11px,1vw,13.5px)/1.25 Manrope,sans-serif;box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
 .toast b{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:13px}
 .toast small{display:block;font-weight:500;color:#4b5675}
+@media(max-width:600px){#scene{aspect-ratio:1/1.05}.bw{left:0;top:0;width:100%;height:56%}.ph,.links{display:none}
+ .nd{width:48%;height:12%;font-size:13px;padding:0 4%}.nd1{left:0;top:62%}.nd2{left:52%;top:62%}.nd3{left:0;top:78%}.nd4{left:52%;top:78%}
+ .toasts{left:4%;bottom:auto;top:22%;width:74%;gap:6px}.toast{font-size:12.5px;padding:8px 10px}.bwbar i{width:7px;height:7px}.url{font-size:10px}.live{font-size:10px}}
 @media(max-width:899px){.pgrid{grid-template-columns:1fr}.stepwrap{min-height:0}.step{position:relative;margin-bottom:22px}#proceso{min-height:0}}
 </style>
 <section class="band" id="proceso" data-bg="#060b1f"><div class="wrap pgrid">
@@ -404,15 +407,18 @@ $('#dsec').innerHTML=Object.entries(SECT).map(([k,[n]])=>`<option value="${k}">$
 const drawStock=()=>{$('#dstock').innerHTML=PRODS.map(p=>`<div><span>${esc(p.k)}</span><i><b class="${p.s<5?'low':''}" style="width:${Math.min(100,p.s/35*100)}%"></b></i><span>${p.s}</span></div>`).join('')};
 const loadSect=k=>{PRODS=SECT[k][1].map(([n,kk,s])=>({n,k:kk,s,s0:s}));$('#dprod').innerHTML=PRODS.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');drawStock()};
 loadSect('fontaneria');
-const DN={ped:[16,125,'Nuevo pedido'],stk:[182,125,'Revisar stock'],fac:[348,45,'Crear factura'],avi:[504,45,'Avisar al cliente'],prv:[348,205,'Pedir a proveedor'],rep:[504,205,'Stock repuesto']};
+const DNW={ped:[16,125],stk:[182,125],fac:[348,45],avi:[504,45],prv:[348,205],rep:[504,205]},DNN={ped:[108,10],stk:[108,100],fac:[16,200],avi:[16,300],prv:[200,200],rep:[200,300]};
+const DT={ped:'Nuevo pedido',stk:'Revisar stock',fac:'Crear factura',avi:'Avisar al cliente',prv:'Pedir a proveedor',rep:'Stock repuesto'};
 const DW=[['ped','stk'],['stk','fac'],['fac','avi'],['stk','prv'],['prv','rep']];
-const wp=(a,b)=>{const[x1,y1]=DN[a],[x2,y2]=DN[b],sx=x1+124,sy=y1+25,ey=y2+25,mx=(sx+x2)/2;return `M${sx} ${sy}C${mx} ${sy},${mx} ${ey},${x2} ${ey}`};
-const svg=$('#dsvg');
-svg.innerHTML=DW.map(([a,b])=>`<path class="wire" id="w-${a}-${b}" d="${wp(a,b)}"/>`).join('')+Object.entries(DN).map(([k,[x,y,t]])=>`<g class="node" id="n-${k}"><rect x="${x}" y="${y}" width="124" height="50" rx="12"/><text x="${x+62}" y="${y+30}" text-anchor="middle">${t}</text></g>`).join('')+'<circle class="pulse" id="pul" r="6" cx="-20" cy="-20"/>';
-const pul=$('#pul'),dlog=$('#dlog'),sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const svg=$('#dsvg'),narrowQ=matchMedia('(max-width:600px)');
+const drawFlow=()=>{const N=narrowQ.matches,DN=N?DNN:DNW;svg.setAttribute('viewBox',N?'0 0 340 360':'0 0 640 300');
+ const wp=(a,b)=>{const[x1,y1]=DN[a],[x2,y2]=DN[b];if(N){const sx=x1+62,sy=y1+50,ex=x2+62,ey=y2,my=(sy+ey)/2;return `M${sx} ${sy}C${sx} ${my},${ex} ${my},${ex} ${ey}`}const sx=x1+124,sy=y1+25,ey=y2+25,mx=(sx+x2)/2;return `M${sx} ${sy}C${mx} ${sy},${mx} ${ey},${x2} ${ey}`};
+ svg.innerHTML=DW.map(([a,b])=>`<path class="wire" id="w-${a}-${b}" d="${wp(a,b)}"/>`).join('')+Object.entries(DN).map(([k,[x,y]])=>`<g class="node" id="n-${k}"><rect x="${x}" y="${y}" width="124" height="50" rx="12"/><text x="${x+62}" y="${y+30}" text-anchor="middle">${DT[k]}</text></g>`).join('')+'<circle class="pulse" id="pul" r="6" cx="-20" cy="-20"/>'};
+drawFlow();narrowQ.addEventListener('change',()=>{if(!busy)drawFlow()});
+const dlog=$('#dlog'),sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 const light=(k,c='on')=>$('#n-'+k).classList.add(c);
 const log=(t,c='')=>{const d=new Date(),tm=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');const el=document.createElement('p');el.innerHTML=`<time>${tm}</time>`;const s=document.createElement('span');s.textContent=t;if(c)s.className=c;el.append(s);dlog.append(el);dlog.scrollTop=dlog.scrollHeight};
-const travel=(a,b)=>new Promise(res=>{const path=$(`#w-${a}-${b}`),L=path.getTotalLength(),T=RM?1:700,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/T),e=k<.5?2*k*k:1-(-2*k+2)**2/2,pt=path.getPointAtLength(L*e);pul.setAttribute('cx',pt.x);pul.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{pul.setAttribute('cx',-20);res()}};requestAnimationFrame(f)});
+const travel=(a,b)=>new Promise(res=>{const path=$(`#w-${a}-${b}`),L=path.getTotalLength(),T=RM?1:700,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/T),e=k<.5?2*k*k:1-(-2*k+2)**2/2,pt=path.getPointAtLength(L*e);const pul=$('#pul');pul.setAttribute('cx',pt.x);pul.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{pul.setAttribute('cx',-20);res()}};requestAnimationFrame(f)});
 const restock=async pr=>{await travel('stk','prv');light('prv');log(`Pedido automático al proveedor: 20 uds de ${pr.n}`);await sleep(250);await travel('prv','rep');pr.s+=20;light('rep');log('Stock repuesto: +20 unidades','ok');drawStock()};
 log('Sistema listo. Elige un sector y un producto y lanza un pedido.');
 $('#dsec').addEventListener('change',e=>{if(busy){e.target.value=e.target.dataset.v||'fontaneria';return}e.target.dataset.v=e.target.value;loadSect(e.target.value);nf=0;dlog.textContent='';$$('#dsvg .node').forEach(n=>n.classList.remove('on','warn'));log(`Sector: ${SECT[e.target.value][0]}. Sistema listo.`)});
@@ -428,7 +434,8 @@ $('#dreset').addEventListener('click',()=>{if(busy)return;PRODS.forEach(p=>p.s=p
 
 /* Escena 3D procedural */
 const mouse={x:0,y:0};let scrollP=0;
-addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight*2-1)});
+const COARSE=matchMedia('(pointer:coarse)').matches;
+addEventListener('pointermove',e=>{if(e.pointerType==='touch'||COARSE)return;mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight*2-1)});
 window.__glPause=!!document.getElementById('loader');
 if(window.THREE){
  const cv=$('#gl'),mob=innerWidth<760;
@@ -449,7 +456,7 @@ if(window.THREE){
  const P=new THREE.Points(G,M);S.add(P);
  const W=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6,2)),new THREE.LineBasicMaterial({color:0x2b6cff,transparent:true,opacity:.2}));S.add(W);
  const grp=new THREE.Group();grp.add(P,W);S.add(grp);
- const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;grp.position.x=w>860?1.6:0;grp.position.y=w>860?0:1.2;C.updateProjectionMatrix()};
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;grp.position.x=w>860?1.6:0;grp.position.y=w>860?0:(w<600?1.9:1.4);C.position.z=w>860?6.2:(w<600?9:7.6);C.updateProjectionMatrix()};
  const ro=new ResizeObserver(size);ro.observe(cv);size();
  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
  const clk=new THREE.Clock();
@@ -460,7 +467,7 @@ if(window.THREE){
 
 /* Movimiento */
 if(window.gsap&&window.ScrollTrigger&&!RM){
- gsap.registerPlugin(ScrollTrigger);
+ gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});const SM=innerWidth<600;
  if(window.Lenis){const lenis=new Lenis({lerp:.09});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();lenis.scrollTo(id,{offset:-70,duration:1.4})}}))}
  $$('#htitle .ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<span class="ch">${esc(c)}</span>`).join('')});
@@ -474,13 +481,13 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
  const splitIn=(el,cls)=>{const out=[];const walk=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.append(' ');return}const ws=document.createElement('span');ws.className=cls==='c'?'w':'mw';if(cls==='c'){[...w].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;ws.append(s);out.push(s)})}else{ws.textContent=w;out.push(ws)}fr.append(ws)});n.replaceWith(fr)}else if(n.nodeType===1&&n.tagName!=='BR')walk(n)})};walk(el);return out};
  $$('h2.rv').forEach(h=>{h.classList.remove('rv');const cs=splitIn(h,'c');gsap.from(cs,{yPercent:120,rotate:14,opacity:0,duration:1,ease:'back.out(1.8)',stagger:.024,scrollTrigger:{trigger:h,start:'top 86%'}})});
  const mws=splitIn($('#mtext'),'w');
- ScrollTrigger.batch('.fly',{start:'top 92%',onEnter:b=>gsap.from(b,{y:160,rotation:i=>[-9,7,-6,8][i%4],scale:.8,opacity:0,duration:1.1,ease:'back.out(1.5)',stagger:.1})});
+ ScrollTrigger.batch('.fly',{start:'top 92%',onEnter:b=>gsap.from(b,{y:SM?70:160,rotation:i=>(SM?.4:1)*[-9,7,-6,8][i%4],scale:SM?.92:.8,opacity:0,duration:1.1,ease:'back.out(1.5)',stagger:.1})});
  const skew=gsap.quickTo('#mtrack','skewX',{duration:.5,ease:'power3'});ScrollTrigger.create({onUpdate:s=>skew(gsap.utils.clamp(-14,14,s.getVelocity()/-220))});
  $$('[data-bg]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:x=>{if(x.isActive)document.body.style.backgroundColor=s.dataset.bg}}));
  gsap.fromTo('.tlline',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.tlw',start:'top 75%',end:'bottom 60%',scrub:true}});
  gsap.fromTo('#contacto h2',{scale:.6},{scale:1,ease:'none',scrollTrigger:{trigger:'#contacto',start:'top bottom',end:'center center',scrub:1}});
  gsap.fromTo('#contacto .mail',{letterSpacing:'.3em',opacity:0},{letterSpacing:'0em',opacity:1,ease:'none',scrollTrigger:{trigger:'#contacto',start:'top 80%',end:'center center',scrub:1}});
- $$('.chip').forEach(c=>{const d=+c.dataset.d;const qx=gsap.quickTo(c,'x',{duration:.8}),qy=gsap.quickTo(c,'y',{duration:.8});addEventListener('pointermove',()=>{qx(mouse.x*d*22);qy(-mouse.y*d*22)})});
+ $$('.chip').forEach(c=>{const d=+c.dataset.d;const qx=gsap.quickTo(c,'x',{duration:.8}),qy=gsap.quickTo(c,'y',{duration:.8});if(!COARSE)addEventListener('pointermove',()=>{qx(mouse.x*d*22);qy(-mouse.y*d*22)})});
  gsap.from('.chip',{scale:0,opacity:0,duration:.8,ease:'back.out(2.5)',stagger:.12,delay:2.4});
  $$('.rv').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
  ScrollTrigger.batch('.rvc',{start:'top 90%',onEnter:b=>gsap.from(b,{y:60,opacity:0,duration:1,ease:'back.out(1.4)',stagger:.08})});
