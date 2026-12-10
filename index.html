@@ -30,6 +30,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 <body>
 
 <style>
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--ice));z-index:60;box-shadow:0 0 12px var(--blue)}
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px);background:linear-gradient(var(--bg),rgba(4,5,10,0));backdrop-filter:blur(6px)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px Sora,sans-serif}
 .logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);font-size:14px;box-shadow:0 0 20px rgba(43,108,255,.6)}
@@ -38,9 +39,10 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 .nav ul a:hover{color:var(--ink);background:rgba(43,108,255,.12)}
 @media(max-width:760px){.nav ul li:not(:last-child){display:none}.logo span{display:none}}
 </style>
+<div id="prog" aria-hidden="true"></div>
 <nav class="nav">
   <a class="logo" href="#inicio"><b>AS</b><span>Antonio Serrano</span></a>
-  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a class="btn pri" href="#contacto" style="color:#fff">Contacto</a></li></ul>
+  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#demo">Demo</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a class="btn pri" href="#contacto" style="color:#fff">Contacto</a></li></ul>
 </nav>
 
 <style>
@@ -52,7 +54,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ch{display:inline-block}
 .hero h1 .ln:last-child{color:transparent;-webkit-text-stroke:1.5px var(--ice)}
 .role{font:500 clamp(18px,2vw,22px) Sora,sans-serif;color:var(--ice);margin:22px 0 14px}
-.hero .lead{margin:0 0 30px}.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .lead{margin:0 0 30px}#rot{color:var(--ink)}.caret{display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.15em;background:var(--blue);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}.ctas{display:flex;gap:12px;flex-wrap:wrap}
 .pic{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:3/4;border-radius:28px;padding:2px;background:linear-gradient(160deg,var(--blue),rgba(156,195,255,.1) 45%,var(--blue));box-shadow:0 30px 80px -20px rgba(43,108,255,.55)}
 .pic img{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;filter:saturate(.9) contrast(1.05)}
 .pic .tag{position:absolute;left:-18px;bottom:28px;padding:10px 16px;border-radius:14px;background:rgba(10,13,24,.82);border:1px solid var(--line);backdrop-filter:blur(10px);font:500 14px Manrope,sans-serif;display:flex;gap:8px;align-items:center}
@@ -67,7 +69,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
   <div class="hgrid">
     <div>
       <h1 id="htitle"><span class="ln">Antonio</span><span class="ln">Serrano</span></h1>
-      <p class="role">Webs y automatización para pymes</p>
+      <p class="role"><span id="rot">Webs a medida</span> para pymes<span class="caret" aria-hidden="true"></span></p>
       <p class="lead">Hago páginas web a medida y automatizo procesos de compra para que tu negocio funcione mejor y pierdas menos tiempo en tareas repetitivas. También me encargo del backend: APIs, bases de datos e integraciones.</p>
       <div class="ctas"><a class="btn pri mag" href="#contacto">Escríbeme</a><a class="btn mag" href="#proyectos">Ver proyectos</a></div>
     </div>
@@ -99,13 +101,50 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 </div></section>
 
 <style>
+.demo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{padding:26px;border-radius:22px;background:var(--bg2);border:1px solid var(--line)}
+.panel label{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}.panel label:first-of-type{margin-top:0}
+.panel select,.panel input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#060914;color:var(--ink);font:500 16px Manrope,sans-serif}
+.panel select:focus,.panel input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.panel .ctas{margin-top:20px}
+.stock{display:grid;gap:10px;margin-top:22px}.stock div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.stock i{height:8px;border-radius:4px;background:#121a33;overflow:hidden}.stock i b{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--ice));transition:width .6s var(--ease)}.stock i b.low{background:#ff5d7a}
+.stock span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.flow{position:relative;border-radius:22px;border:1px solid var(--line);background:radial-gradient(90% 80% at 50% 0%,#0d1a3d,#060914 70%);padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.node rect{fill:#0a1226;stroke:rgba(156,195,255,.25);transition:fill .3s,stroke .3s}.node text{fill:var(--mut);font:600 13px Manrope,sans-serif;transition:fill .3s}
+.node.on rect{fill:#10307a;stroke:var(--ice)}.node.on text{fill:#fff}.node.warn rect{fill:#4a1222;stroke:#ff5d7a}
+.wire{fill:none;stroke:rgba(156,195,255,.18);stroke-width:2;stroke-dasharray:4 6}
+.pulse{fill:var(--ice);filter:drop-shadow(0 0 6px var(--blue))}
+.log{margin-top:14px;height:150px;overflow:auto;padding:12px 14px;border-radius:14px;background:#03040a;border:1px solid var(--line);font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#b7c6ea}
+.log p{margin:0}.log time{color:var(--blue);margin-right:8px}.log .ok{color:#3dff9a}.log .bad{color:#ff5d7a}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+</style>
+<section class="band" id="demo"><div class="wrap">
+  <div class="shead"><h2 class="rv">Pruébalo: un pedido<br>que se gestiona solo</h2><p class="lead rv">Así funciona una automatización de compras como las que monto con n8n. Lanza un pedido y mira cómo el sistema revisa el stock, hace la factura, avisa al cliente y pide al proveedor cuando algo se acaba.</p></div>
+  <div class="demo">
+    <form class="panel" id="dform">
+      <label for="dprod">Producto</label><select id="dprod"></select>
+      <label for="dqty">Unidades</label><input id="dqty" type="number" min="1" max="20" value="3" inputmode="numeric">
+      <div class="ctas"><button class="btn pri mag" type="submit" id="drun">Lanzar pedido</button><button class="btn mag" type="button" id="dreset">Reiniciar</button></div>
+      <div class="stock" id="dstock"></div>
+      <p class="note">Simulación de ejemplo con datos inventados.</p>
+    </form>
+    <div class="flow"><svg id="dsvg" viewBox="0 0 640 300" role="img" aria-label="Diagrama del flujo de un pedido automatizado"></svg><div class="log" id="dlog" aria-live="polite"></div></div>
+  </div>
+</div></section>
+
+<style>
 #proyectos{padding-bottom:clamp(40px,6vw,80px)}
 .pwrap{overflow:hidden}
 .ptrack{display:flex;gap:22px;padding:0 max(5vw,18px);width:max-content}
 .pc{position:relative;width:min(84vw,430px);flex:none;border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s}
 .pc:hover{border-color:rgba(43,108,255,.55)}
 .pv{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 30% 20%,#11214d,#060914 70%);overflow:hidden}
-.pv svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--ease)}.pc:hover .pv svg{transform:scale(1.06)}
+.pv svg,.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}.pc:hover .pv svg,.pc:hover .pv img{transform:scale(1.07)}
+.pc:hover .pv img{filter:url(#liquid)}.pv::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(156,195,255,.22),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}.pc:hover .pv::after{opacity:1}
+.pc{transform-style:preserve-3d;will-change:transform}
 .pb{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .st{font-size:13px;color:var(--ice)}.pb h3{font-size:24px;font-weight:700}.pb p{margin:0;color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.tags span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
@@ -125,8 +164,6 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 .tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .tl li{position:relative;padding:0 0 34px 30px}.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:0 0 12px rgba(43,108,255,.7)}
 .tl time{font-size:13px;color:var(--ice)}.tl h3{font-size:20px;font-weight:700;margin:4px 0 6px}.tl p{margin:0;font-size:16px}
-.extra{margin-top:28px;padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:rgba(43,108,255,.05)}
-.extra h3{font-size:16px;margin-bottom:10px}.extra ul{margin:0;padding-left:18px;color:var(--mut)}
 @media(max-width:860px){#sobre-mi .ab{grid-template-columns:1fr}}
 </style>
 <section class="band" id="sobre-mi"><div class="wrap ab">
@@ -134,7 +171,6 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
     <h2 class="rv">Sobre mí</h2>
     <p class="rv">Soy de Sevilla y vengo del mundo comercial: estudié Actividades Comerciales e hice prácticas de cara al público, así que sé lo que necesita un negocio pequeño para vender. Ahora estoy en el <strong>Grado Superior de DAM</strong> y en un <strong>máster de Inteligencia Artificial y Big Data</strong>.</p>
     <p class="rv">Lo que más me gusta es juntar las dos cosas: entender cómo funciona una empresa y montarle la parte técnica para que vaya sola. Hablo español e inglés (B1, y entiendo bastante más), que pude practicar en mis prácticas en Irlanda.</p>
-    <div class="extra rv"><h3>Otros trabajos de clase</h3><ul><li>Estudio del SGBD Microsoft SQL Server</li><li>Comparativa de IDEs para Java: IntelliJ IDEA frente a Eclipse</li></ul></div>
   </div>
   <ol class="tl" id="tl"></ol>
 </div></section>
@@ -166,6 +202,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ice)}
 @media(pointer:coarse){.cur{display:none}}
 </style>
 <div class="cur" id="cur" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3"/><feDisplacementMap id="dmap" in="SourceGraphic" scale="0"/></filter></svg>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -196,10 +233,10 @@ $('#sgrid').innerHTML=SERV.map(s=>`<article class="card rvc"><svg viewBox="0 0 4
 
 /* Para añadir un proyecto nuevo: un objeto más en este array */
 const PROJ=[
- {v:'voz',t:'Asistente de voz para reservas',s:'Propuesta para un restaurante de Sevilla',d:'Un asistente que coge las llamadas y toma reservas solo. Lo estoy montando con Vapi y n8n: un webhook recibe la llamada, se entiende lo que pide el cliente, se mira si hay mesa y se apunta la reserva.',tags:['n8n','Vapi','Webhooks','IA']},
- {v:'web',t:'Webs para negocios locales',s:'En marcha · Sevilla',d:'Hago webs para negocios que todavía no tienen. La web es del cliente y, si quiere, yo me encargo de mantenerla.',tags:['HTML','CSS','JavaScript','Diseño responsive']},
- {v:'drive',t:'World Drive',s:'Proyecto personal · Simulador 3D',d:'Empezó como un simulador para conducir por las calles de Nervión y ya incluye Chiclana: eliges el mapa antes de empezar. La idea es llegar a toda España, con GPS y buscador de calles.',tags:['3D','JavaScript','Mapas']},
- {v:'video',t:'Producción de vídeo con IA',s:'Canales LeakRadar y Shape Decoded',d:'Llevo dos canales de YouTube. Preparo los guiones con ayuda de IA, la voz es sintética y el montaje lo automatizo con ffmpeg.',tags:['ffmpeg','ElevenLabs','IA','Automatización']}
+ {v:'voz',img:'img/voz.webp',t:'Asistente de voz para reservas',s:'Propuesta para un restaurante de Sevilla',d:'Un asistente que coge las llamadas y toma reservas solo. Lo estoy montando con Vapi y n8n: un webhook recibe la llamada, se entiende lo que pide el cliente, se mira si hay mesa y se apunta la reserva.',tags:['n8n','Vapi','Webhooks','IA']},
+ {v:'web',img:'img/web.webp',t:'Webs para negocios locales',s:'En marcha · Sevilla',d:'Hago webs para negocios que todavía no tienen. La web es del cliente y, si quiere, yo me encargo de mantenerla.',tags:['HTML','CSS','JavaScript','Diseño responsive']},
+ {v:'drive',img:'img/drive.webp',t:'World Drive',s:'Proyecto personal · Simulador 3D',d:'Empezó como un simulador para conducir por las calles de Nervión y ya incluye Chiclana: eliges el mapa antes de empezar. La idea es llegar a toda España, con GPS y buscador de calles.',tags:['3D','JavaScript','Mapas']},
+ {v:'video',img:'img/video.webp',t:'Producción de vídeo con IA',s:'Canales LeakRadar y Shape Decoded',d:'Llevo dos canales de YouTube. Preparo los guiones con ayuda de IA, la voz es sintética y el montaje lo automatizo con ffmpeg.',tags:['ffmpeg','ElevenLabs','IA','Automatización']}
 ];
 const B='#2b6cff',I='#9cc3ff';
 const VIS={
@@ -211,7 +248,7 @@ const VIS={
  data:()=>{let r='';const v=[40,62,55,90,78,120,140];v.forEach((h,k)=>r+=`<rect x="${70+k*38}" y="${210-h}" width="24" height="${h}" rx="5" fill="${k==6?B:I}" opacity="${k==6?1:.3+k*.08}"/>`);return r+`<path d="M82 160 C140 150,180 120,226 110 S300 70,318 60" stroke="${B}" stroke-width="3" fill="none"/><circle cx="318" cy="60" r="6" fill="${B}"/>`},
  video:()=>{let r=`<rect x="60" y="150" width="280" height="50" rx="8" fill="#0b1430"/>`;for(let k=0;k<6;k++)r+=`<rect x="${68+k*45}" y="158" width="38" height="34" rx="4" fill="${k%2?B:I}" opacity="${k%2?.7:.35}"/>`;return r+`<rect x="140" y="40" width="120" height="86" rx="12" fill="#060914" stroke="${I}" stroke-opacity=".6"/><path d="M188 66v34l28-17z" fill="${B}"/><line x1="230" y1="144" x2="230" y2="210" stroke="#eef2ff" stroke-width="2"/>`}
 };
-$('#ptrack').innerHTML=PROJ.map(p=>`<article class="pc"><div class="pv"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(VIS[p.v]||VIS.web)()}</svg></div><div class="pb"><span class="st">${esc(p.s)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.url?`<a class="pl" href="${esc(p.url)}" target="_blank" rel="noopener">Ver en GitHub ↗</a>`:''}<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('')+`<div class="pnext"><b>¿El siguiente?</b><span>Puede ser el de tu negocio.</span><a class="btn pri" href="#contacto" style="justify-self:center;margin-top:8px">Hablemos</a></div>`;
+$('#ptrack').innerHTML=PROJ.map(p=>`<article class="pc"><div class="pv"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(VIS[p.v]||VIS.web)()}</svg>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div><div class="pb"><span class="st">${esc(p.s)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.url?`<a class="pl" href="${esc(p.url)}" target="_blank" rel="noopener">Ver en GitHub ↗</a>`:''}<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('')+`<div class="pnext"><b>¿El siguiente?</b><span>Puede ser el de tu negocio.</span><a class="btn pri" href="#contacto" style="justify-self:center;margin-top:8px">Hablemos</a></div>`;
 
 const TL=[
  {w:'Antes de DAM',t:'Grado Medio en Actividades Comerciales',d:'En las Salesianas de San Vicente, con prácticas en Baobab, una librería y juguetería.'},
@@ -230,6 +267,44 @@ if(fine&&!RM){let cx=0,cy=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.cl
  const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
  $$('a,button,.pc').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
  $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}
+
+/* Barra de progreso y texto rotativo */
+const prog=$('#prog');addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+const WORDS=['Webs a medida','Automatización de compras','Backend e integraciones','Asistentes con IA'],rot=$('#rot');let wi=0;
+const scramble=to=>{if(RM){rot.textContent=to;return}const from=rot.textContent,len=Math.max(from.length,to.length),CH='abcdefghijklmnñopqrstuvwxyz<>/_#';let f=0;const step=()=>{let o='';for(let i=0;i<len;i++){const r=f/2-i*.6;o+=r>=1?(to[i]||''):r>0?CH[Math.random()*CH.length|0]:(from[i]||'')}rot.textContent=o;if(f++<len*1.3+4)requestAnimationFrame(step);else rot.textContent=to};step()};
+setInterval(()=>{wi=(wi+1)%WORDS.length;scramble(WORDS[wi])},2800);
+
+/* Tarjetas: inclinación 3D y efecto líquido */
+$$('.pc').forEach(c=>{const pv=c.querySelector('.pv');
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(fine&&!RM)c.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*7}deg) translateZ(0)`;const q=pv.getBoundingClientRect();pv.style.setProperty('--mx',e.clientX-q.left+'px');pv.style.setProperty('--my',e.clientY-q.top+'px')});
+ c.addEventListener('pointerleave',()=>{c.style.transform=''});
+ c.addEventListener('pointerenter',()=>{if(window.gsap&&!RM)gsap.fromTo('#dmap',{attr:{scale:46}},{attr:{scale:0},duration:1.3,ease:'power3.out'})})});
+
+/* Demo de automatización */
+const PRODS=[{n:'Tubería PVC 40 mm',s:12},{n:'Grifo monomando',s:6},{n:'Kit de juntas',s:25}];
+const START=PRODS.map(p=>p.s);let nf=0,busy=false;
+$('#dprod').innerHTML=PRODS.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
+const drawStock=()=>{$('#dstock').innerHTML=PRODS.map(p=>`<div><span>${esc(p.n.split(' ')[0])}</span><i><b class="${p.s<5?'low':''}" style="width:${Math.min(100,p.s/35*100)}%"></b></i><span>${p.s}</span></div>`).join('')};drawStock();
+const DN={ped:[16,125,'Nuevo pedido'],stk:[182,125,'Revisar stock'],fac:[348,45,'Crear factura'],avi:[504,45,'Avisar al cliente'],prv:[348,205,'Pedir a proveedor'],rep:[504,205,'Stock repuesto']};
+const DW=[['ped','stk'],['stk','fac'],['fac','avi'],['stk','prv'],['prv','rep']];
+const wp=(a,b)=>{const[x1,y1]=DN[a],[x2,y2]=DN[b],sx=x1+124,sy=y1+25,ey=y2+25,mx=(sx+x2)/2;return `M${sx} ${sy}C${mx} ${sy},${mx} ${ey},${x2} ${ey}`};
+const svg=$('#dsvg');
+svg.innerHTML=DW.map(([a,b])=>`<path class="wire" id="w-${a}-${b}" d="${wp(a,b)}"/>`).join('')+Object.entries(DN).map(([k,[x,y,t]])=>`<g class="node" id="n-${k}"><rect x="${x}" y="${y}" width="124" height="50" rx="12"/><text x="${x+62}" y="${y+30}" text-anchor="middle">${t}</text></g>`).join('')+'<circle class="pulse" id="pul" r="6" cx="-20" cy="-20"/>';
+const pul=$('#pul'),dlog=$('#dlog'),sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const light=(k,c='on')=>$('#n-'+k).classList.add(c);
+const log=(t,c='')=>{const d=new Date(),tm=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');const el=document.createElement('p');el.innerHTML=`<time>${tm}</time>`;const s=document.createElement('span');s.textContent=t;if(c)s.className=c;el.append(s);dlog.append(el);dlog.scrollTop=dlog.scrollHeight};
+const travel=(a,b)=>new Promise(res=>{const path=$(`#w-${a}-${b}`),L=path.getTotalLength(),T=RM?1:700,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/T),e=k<.5?2*k*k:1-(-2*k+2)**2/2,pt=path.getPointAtLength(L*e);pul.setAttribute('cx',pt.x);pul.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{pul.setAttribute('cx',-20);res()}};requestAnimationFrame(f)});
+const restock=async pr=>{await travel('stk','prv');light('prv');log(`Pedido automático al proveedor: 20 uds de ${pr.n}`);await sleep(250);await travel('prv','rep');pr.s+=20;light('rep');log('Stock repuesto: +20 unidades','ok');drawStock()};
+log('Sistema listo. Elige un producto y lanza un pedido.');
+$('#dform').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;$('#drun').disabled=true;
+ $$('#dsvg .node').forEach(n=>n.classList.remove('on','warn'));
+ const pr=PRODS[+$('#dprod').value],q=Math.max(1,Math.min(20,parseInt($('#dqty').value,10)||1));$('#dqty').value=q;
+ light('ped');log(`Pedido recibido: ${q} × ${pr.n}`);await sleep(250);await travel('ped','stk');light('stk');await sleep(200);
+ if(q>pr.s){light('stk','warn');log(`No hay stock suficiente (quedan ${pr.s}). Pedido en espera`,'bad');await restock(pr)}
+ else{pr.s-=q;drawStock();log(`Stock reservado. Quedan ${pr.s} unidades`,'ok');await sleep(200);await travel('stk','fac');light('fac');log(`Factura F-${String(++nf).padStart(4,'0')} generada`);await sleep(200);await travel('fac','avi');light('avi');log('Correo de confirmación enviado al cliente','ok');
+  if(pr.s<5){log(`Quedan pocas unidades de ${pr.n}`,'bad');await restock(pr)}}
+ busy=false;$('#drun').disabled=false});
+$('#dreset').addEventListener('click',()=>{if(busy)return;PRODS.forEach((p,i)=>p.s=START[i]);nf=0;dlog.textContent='';$$('#dsvg .node').forEach(n=>n.classList.remove('on','warn'));drawStock();log('Sistema reiniciado.')});
 
 /* Escena 3D procedural */
 const mouse={x:0,y:0};let scrollP=0;
