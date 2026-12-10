@@ -122,9 +122,10 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 @media(max-width:860px){.demo{grid-template-columns:1fr}}
 </style>
 <section class="band" id="demo"><div class="wrap">
-  <div class="shead"><h2 class="rv">Pruébalo: un pedido<br>que se gestiona solo</h2><p class="lead rv">Así funciona una automatización de compras como las que monto con n8n. Lanza un pedido y mira cómo el sistema revisa el stock, hace la factura, avisa al cliente y pide al proveedor cuando algo se acaba.</p></div>
+  <div class="shead"><h2 class="rv">Pruébalo: un pedido<br>que se gestiona solo</h2><p class="lead rv">Así funciona una automatización de compras como las que monto con n8n, sirve para casi cualquier negocio. Elige un sector, lanza un pedido y mira cómo el sistema revisa el stock, hace la factura, avisa al cliente y pide al proveedor cuando algo se acaba.</p></div>
   <div class="demo">
     <form class="panel" id="dform">
+      <label for="dsec">Sector</label><select id="dsec"></select>
       <label for="dprod">Producto</label><select id="dprod"></select>
       <label for="dqty">Unidades</label><input id="dqty" type="number" min="1" max="20" value="3" inputmode="numeric">
       <div class="ctas"><button class="btn pri mag" type="submit" id="drun">Lanzar pedido</button><button class="btn mag" type="button" id="dreset">Reiniciar</button></div>
@@ -281,10 +282,20 @@ $$('.pc').forEach(c=>{const pv=c.querySelector('.pv');
  c.addEventListener('pointerenter',()=>{if(window.gsap&&!RM)gsap.fromTo('#dmap',{attr:{scale:46}},{attr:{scale:0},duration:1.3,ease:'power3.out'})})});
 
 /* Demo de automatización */
-const PRODS=[{n:'Tubería PVC 40 mm',s:12},{n:'Grifo monomando',s:6},{n:'Kit de juntas',s:25}];
-const START=PRODS.map(p=>p.s);let nf=0,busy=false;
-$('#dprod').innerHTML=PRODS.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
-const drawStock=()=>{$('#dstock').innerHTML=PRODS.map(p=>`<div><span>${esc(p.n.split(' ')[0])}</span><i><b class="${p.s<5?'low':''}" style="width:${Math.min(100,p.s/35*100)}%"></b></i><span>${p.s}</span></div>`).join('')};drawStock();
+const SECT={
+ fontaneria:['Fontanería',[['Tubería PVC 40 mm','Tuberías',12],['Grifo monomando','Grifos',6],['Kit de juntas','Juntas',25]]],
+ restaurante:['Restaurante',[['Barril de cerveza','Cerveza',8],['Botella de vino tinto','Vino',12],['Tarta de queso','Tartas',5]]],
+ ropa:['Tienda de ropa',[['Camiseta básica','Camisetas',18],['Vaquero recto','Vaqueros',8],['Sudadera con capucha','Sudaderas',6]]],
+ libreria:['Librería y juguetería',[['Cuaderno A4','Cuadernos',20],['Novela juvenil','Novelas',7],['Juego de mesa','Juegos',4]]],
+ taller:['Taller mecánico',[['Aceite de motor 5 L','Aceite',10],['Pastillas de freno','Pastillas',6],['Filtro de aire','Filtros',9]]],
+ estetica:['Centro de estética',[['Crema hidratante','Cremas',11],['Esmalte de uñas','Esmaltes',16],['Mascarilla facial','Mascarillas',7]]],
+ electronica:['Tienda de electrónica',[['Cargador USB-C','Cargadores',15],['Auriculares inalámbricos','Auriculares',6],['Funda de móvil','Fundas',22]]]
+};
+let PRODS=[],nf=0,busy=false;
+$('#dsec').innerHTML=Object.entries(SECT).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join('');
+const drawStock=()=>{$('#dstock').innerHTML=PRODS.map(p=>`<div><span>${esc(p.k)}</span><i><b class="${p.s<5?'low':''}" style="width:${Math.min(100,p.s/35*100)}%"></b></i><span>${p.s}</span></div>`).join('')};
+const loadSect=k=>{PRODS=SECT[k][1].map(([n,kk,s])=>({n,k:kk,s,s0:s}));$('#dprod').innerHTML=PRODS.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');drawStock()};
+loadSect('fontaneria');
 const DN={ped:[16,125,'Nuevo pedido'],stk:[182,125,'Revisar stock'],fac:[348,45,'Crear factura'],avi:[504,45,'Avisar al cliente'],prv:[348,205,'Pedir a proveedor'],rep:[504,205,'Stock repuesto']};
 const DW=[['ped','stk'],['stk','fac'],['fac','avi'],['stk','prv'],['prv','rep']];
 const wp=(a,b)=>{const[x1,y1]=DN[a],[x2,y2]=DN[b],sx=x1+124,sy=y1+25,ey=y2+25,mx=(sx+x2)/2;return `M${sx} ${sy}C${mx} ${sy},${mx} ${ey},${x2} ${ey}`};
@@ -295,7 +306,8 @@ const light=(k,c='on')=>$('#n-'+k).classList.add(c);
 const log=(t,c='')=>{const d=new Date(),tm=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');const el=document.createElement('p');el.innerHTML=`<time>${tm}</time>`;const s=document.createElement('span');s.textContent=t;if(c)s.className=c;el.append(s);dlog.append(el);dlog.scrollTop=dlog.scrollHeight};
 const travel=(a,b)=>new Promise(res=>{const path=$(`#w-${a}-${b}`),L=path.getTotalLength(),T=RM?1:700,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/T),e=k<.5?2*k*k:1-(-2*k+2)**2/2,pt=path.getPointAtLength(L*e);pul.setAttribute('cx',pt.x);pul.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{pul.setAttribute('cx',-20);res()}};requestAnimationFrame(f)});
 const restock=async pr=>{await travel('stk','prv');light('prv');log(`Pedido automático al proveedor: 20 uds de ${pr.n}`);await sleep(250);await travel('prv','rep');pr.s+=20;light('rep');log('Stock repuesto: +20 unidades','ok');drawStock()};
-log('Sistema listo. Elige un producto y lanza un pedido.');
+log('Sistema listo. Elige un sector y un producto y lanza un pedido.');
+$('#dsec').addEventListener('change',e=>{if(busy){e.target.value=e.target.dataset.v||'fontaneria';return}e.target.dataset.v=e.target.value;loadSect(e.target.value);nf=0;dlog.textContent='';$$('#dsvg .node').forEach(n=>n.classList.remove('on','warn'));log(`Sector: ${SECT[e.target.value][0]}. Sistema listo.`)});
 $('#dform').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;$('#drun').disabled=true;
  $$('#dsvg .node').forEach(n=>n.classList.remove('on','warn'));
  const pr=PRODS[+$('#dprod').value],q=Math.max(1,Math.min(20,parseInt($('#dqty').value,10)||1));$('#dqty').value=q;
@@ -304,7 +316,7 @@ $('#dform').addEventListener('submit',async e=>{e.preventDefault();if(busy)retur
  else{pr.s-=q;drawStock();log(`Stock reservado. Quedan ${pr.s} unidades`,'ok');await sleep(200);await travel('stk','fac');light('fac');log(`Factura F-${String(++nf).padStart(4,'0')} generada`);await sleep(200);await travel('fac','avi');light('avi');log('Correo de confirmación enviado al cliente','ok');
   if(pr.s<5){log(`Quedan pocas unidades de ${pr.n}`,'bad');await restock(pr)}}
  busy=false;$('#drun').disabled=false});
-$('#dreset').addEventListener('click',()=>{if(busy)return;PRODS.forEach((p,i)=>p.s=START[i]);nf=0;dlog.textContent='';$$('#dsvg .node').forEach(n=>n.classList.remove('on','warn'));drawStock();log('Sistema reiniciado.')});
+$('#dreset').addEventListener('click',()=>{if(busy)return;PRODS.forEach(p=>p.s=p.s0);nf=0;dlog.textContent='';$$('#dsvg .node').forEach(n=>n.classList.remove('on','warn'));drawStock();log('Sistema reiniciado.')});
 
 /* Escena 3D procedural */
 const mouse={x:0,y:0};let scrollP=0;
