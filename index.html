@@ -154,7 +154,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 @media(max-width:899px){.ptrack{width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.pc,.pnext{width:auto}}
 </style>
 <section class="band" id="proyectos">
-  <div class="wrap shead"><h2 class="rv">Proyectos</h2><p class="lead rv">Trabajos para clientes y proyectos personales. Cada vez que termine algo nuevo, aparecerá aquí.</p></div>
+  <div class="wrap shead"><h2 class="rv">Proyectos</h2><p class="lead rv">Trabajos para clientes y proyectos personales.</p></div>
   <div class="pwrap"><div class="ptrack" id="ptrack"></div></div>
 </section>
 
@@ -233,9 +233,9 @@ $('#sgrid').innerHTML=SERV.map(s=>`<article class="card rvc"><svg viewBox="0 0 4
 
 /* Para añadir un proyecto nuevo: un objeto más en este array */
 const PROJ=[
- {v:'voz',img:'img/voz.webp',t:'Asistente de voz para reservas',s:'Propuesta para un restaurante de Sevilla',d:'Un asistente que coge las llamadas y toma reservas solo. Lo estoy montando con Vapi y n8n: un webhook recibe la llamada, se entiende lo que pide el cliente, se mira si hay mesa y se apunta la reserva.',tags:['n8n','Vapi','Webhooks','IA']},
+ {v:'voz',img:'img/voz.webp',t:'Asistente de voz para reservas',s:'Propuesta para un restaurante de Sevilla',d:'Un asistente que coge las llamadas y toma reservas solo. Un webhook recibe la llamada, se entiende lo que pide el cliente, se mira si hay mesa y se apunta la reserva.',tags:['n8n','Vapi','Webhooks','IA']},
  {v:'web',img:'img/web.webp',t:'Webs para negocios locales',s:'En marcha · Sevilla',d:'Hago webs para negocios que todavía no tienen. La web es del cliente y, si quiere, yo me encargo de mantenerla.',tags:['HTML','CSS','JavaScript','Diseño responsive']},
- {v:'drive',img:'img/drive.webp',t:'World Drive',s:'Proyecto personal · Simulador 3D',d:'Empezó como un simulador para conducir por las calles de Nervión y ya incluye Chiclana: eliges el mapa antes de empezar. La idea es llegar a toda España, con GPS y buscador de calles.',tags:['3D','JavaScript','Mapas']},
+ {v:'drive',img:'img/drive.webp',t:'World Drive',s:'Proyecto personal · Simulador 3D',d:'Un simulador de conducción por todo el mundo, con un mapa basado en Google Maps a escala real para conducir por calles de verdad.',tags:['3D','JavaScript','Mapas']},
  {v:'video',img:'img/video.webp',t:'Producción de vídeo con IA',s:'Canales LeakRadar y Shape Decoded',d:'Llevo dos canales de YouTube. Preparo los guiones con ayuda de IA, la voz es sintética y el montaje lo automatizo con ffmpeg.',tags:['ffmpeg','ElevenLabs','IA','Automatización']}
 ];
 const B='#2b6cff',I='#9cc3ff';
