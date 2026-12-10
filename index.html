@@ -122,7 +122,7 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 @media(max-width:860px){.demo{grid-template-columns:1fr}}
 </style>
 <section class="band" id="demo"><div class="wrap">
-  <div class="shead"><h2 class="rv">Pruébalo: un pedido<br>que se gestiona solo</h2><p class="lead rv">Así funciona una automatización de compras como las que monto con n8n, sirve para casi cualquier negocio. Elige un sector, lanza un pedido y mira cómo el sistema revisa el stock, hace la factura, avisa al cliente y pide al proveedor cuando algo se acaba.</p></div>
+  <div class="shead"><h2 class="rv">Pruébalo: un pedido<br>que se gestiona solo</h2><p class="lead rv">Así funcionan mis automatizaciones: sirven para casi cualquier negocio. Elige un sector, lanza un pedido y mira cómo el sistema revisa el stock, hace la factura, avisa al cliente y pide al proveedor cuando algo se acaba.</p></div>
   <div class="demo">
     <form class="panel" id="dform">
       <label for="dsec">Sector</label><select id="dsec"></select>
@@ -137,26 +137,42 @@ a{color:inherit}.band{padding:clamp(72px,10vw,140px) max(5vw,18px)}.wrap{max-wid
 </div></section>
 
 <style>
-#proyectos{padding-bottom:clamp(40px,6vw,80px)}
-.pwrap{overflow:hidden}
-.ptrack{display:flex;gap:22px;padding:0 max(5vw,18px);width:max-content}
-.pc{position:relative;width:min(84vw,430px);flex:none;border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s}
-.pc:hover{border-color:rgba(43,108,255,.55)}
+#proyectos{position:relative;padding-inline:0;overflow:hidden}
+#proyectos .shead{padding-inline:max(5vw,18px);margin-bottom:clamp(28px,4vw,48px)}
+.pbig{position:absolute;left:0;top:50%;translate:0 -50%;white-space:nowrap;font:800 clamp(120px,20vw,300px)/1 Sora,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(156,195,255,.09);pointer-events:none;z-index:0}
+.pwrap{position:relative;z-index:1}
+.ptrack{display:flex;gap:26px;padding:10px max(5vw,18px) 30px;width:max-content}
+.ps{flex:none;width:min(84vw,440px)}
+.pc{position:relative;height:100%;border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s,box-shadow .4s;transform-style:preserve-3d;will-change:transform}
+.pc:hover{border-color:rgba(43,108,255,.55);box-shadow:0 30px 70px -30px rgba(43,108,255,.55)}
 .pv{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 30% 20%,#11214d,#060914 70%);overflow:hidden}
-.pv svg,.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}.pc:hover .pv svg,.pc:hover .pv img{transform:scale(1.07)}
-.pc:hover .pv img{filter:url(#liquid)}.pv::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(156,195,255,.22),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}.pc:hover .pv::after{opacity:1}
-.pc{transform-style:preserve-3d;will-change:transform}
+.pv svg,.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv img{width:118%;left:-9%;transition:filter .3s}.pc:hover .pv img{filter:url(#liquid) brightness(1.08)}
+.pv::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(156,195,255,.22),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}.pc:hover .pv::after{opacity:1}
 .pb{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .st{font-size:13px;color:var(--ice)}.pb h3{font-size:24px;font-weight:700}.pb p{margin:0;color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.tags span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
 .pl{align-self:flex-start;font-weight:700;color:var(--ice);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(156,195,255,.35)}.pl:hover{border-color:var(--ice)}
-.pnext{width:min(84vw,360px);flex:none;border-radius:24px;border:1px dashed rgba(156,195,255,.3);display:grid;place-content:center;text-align:center;padding:30px;gap:10px;color:var(--mut)}
-.pnext b{font:700 26px Sora,sans-serif;color:var(--ink)}
-@media(max-width:899px){.ptrack{width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.pc,.pnext{width:auto}}
+.pnext{position:relative;height:100%;min-height:420px;border-radius:24px;border:1px solid rgba(43,108,255,.45);display:grid;place-content:center;justify-items:center;text-align:center;padding:36px 30px;gap:14px;color:var(--mut);overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,rgba(43,108,255,.35),transparent 60%),var(--bg2);transition:box-shadow .6s,border-color .6s}
+.pnext::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(156,195,255,.5) 80%,transparent 90%);animation:spin 6s linear infinite;opacity:.0;transition:opacity .6s}
+.pnext::after{content:"";position:absolute;inset:1px;border-radius:23px;background:inherit;z-index:0}
+.pnext>*{position:relative;z-index:1}.pnext.live{box-shadow:0 0 80px -10px rgba(43,108,255,.6)}.pnext.live::before{opacity:1}
+.pnext b{font:800 clamp(30px,3vw,40px)/1.05 Sora,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.pnext span{max-width:26ch;font-size:17px}
+@keyframes spin{to{transform:rotate(1turn)}}
+.pnav{position:relative;z-index:1;display:flex;align-items:center;gap:18px;padding:0 max(5vw,18px);max-width:1240px;margin:0 auto}
+.pline{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}.pline i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--ice))}
+.pdots{display:flex;gap:6px;flex-wrap:wrap}.pdots button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font:500 14px Manrope,sans-serif;cursor:pointer;transition:color .3s,background .3s,border-color .3s}
+.pdots button:hover{color:var(--ink)}.pdots button.on{color:#fff;background:var(--blue);border-color:var(--blue)}
+.pdots button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+@media(min-width:900px){#proyectos{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:96px 40px}}
+@media(max-width:899px){.ptrack{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ptrack::-webkit-scrollbar{display:none}.ps{width:82vw;scroll-snap-align:center}.pnav{flex-direction:column;align-items:stretch}.pdots{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pdots button{flex:none}.pbig{display:none}}
 </style>
 <section class="band" id="proyectos">
   <div class="wrap shead"><h2 class="rv">Proyectos</h2><p class="lead rv">Trabajos para clientes y proyectos personales.</p></div>
+  <div class="pbig" id="pbig" aria-hidden="true">Proyectos · Proyectos · Proyectos</div>
   <div class="pwrap"><div class="ptrack" id="ptrack"></div></div>
+  <div class="pnav"><div class="pdots" id="pdots" role="tablist" aria-label="Ir a un proyecto"></div><div class="pline" aria-hidden="true"><i id="pfill"></i></div></div>
 </section>
 
 <style>
@@ -249,7 +265,14 @@ const VIS={
  data:()=>{let r='';const v=[40,62,55,90,78,120,140];v.forEach((h,k)=>r+=`<rect x="${70+k*38}" y="${210-h}" width="24" height="${h}" rx="5" fill="${k==6?B:I}" opacity="${k==6?1:.3+k*.08}"/>`);return r+`<path d="M82 160 C140 150,180 120,226 110 S300 70,318 60" stroke="${B}" stroke-width="3" fill="none"/><circle cx="318" cy="60" r="6" fill="${B}"/>`},
  video:()=>{let r=`<rect x="60" y="150" width="280" height="50" rx="8" fill="#0b1430"/>`;for(let k=0;k<6;k++)r+=`<rect x="${68+k*45}" y="158" width="38" height="34" rx="4" fill="${k%2?B:I}" opacity="${k%2?.7:.35}"/>`;return r+`<rect x="140" y="40" width="120" height="86" rx="12" fill="#060914" stroke="${I}" stroke-opacity=".6"/><path d="M188 66v34l28-17z" fill="${B}"/><line x1="230" y1="144" x2="230" y2="210" stroke="#eef2ff" stroke-width="2"/>`}
 };
-$('#ptrack').innerHTML=PROJ.map(p=>`<article class="pc"><div class="pv"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(VIS[p.v]||VIS.web)()}</svg>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div><div class="pb"><span class="st">${esc(p.s)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.url?`<a class="pl" href="${esc(p.url)}" target="_blank" rel="noopener">Ver en GitHub ↗</a>`:''}<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('')+`<div class="pnext"><b>¿El siguiente?</b><span>Puede ser el de tu negocio.</span><a class="btn pri" href="#contacto" style="justify-self:center;margin-top:8px">Hablemos</a></div>`;
+$('#ptrack').innerHTML=PROJ.map(p=>`<div class="ps"><article class="pc"><div class="pv"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(VIS[p.v]||VIS.web)()}</svg>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div><div class="pb"><span class="st">${esc(p.s)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.url?`<a class="pl" href="${esc(p.url)}" target="_blank" rel="noopener">Ver en GitHub ↗</a>`:''}<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article></div>`).join('')+`<div class="ps"><div class="pnext" id="pnext"><b>¿El siguiente proyecto?</b><span>Puede ser el de tu negocio. Cuéntame qué necesitas.</span><a class="btn pri mag" href="#contacto">Hablemos</a></div></div>`;
+const SLOTS=$$('.ps'),LABELS=[...PROJ.map(p=>p.t.split(' ').slice(0,2).join(' ')),'Tu proyecto'];
+$('#pdots').innerHTML=LABELS.map((l,i)=>`<button type="button" role="tab" data-i="${i}">${esc(l)}</button>`).join('');
+let goSlot=i=>{const t=$('#ptrack');t.scrollTo({left:SLOTS[i].offsetLeft-(t.clientWidth-SLOTS[i].clientWidth)/2,behavior:'smooth'})};
+const setActive=i=>{$$('#pdots button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});$('#pnext').classList.toggle('live',i===SLOTS.length-1)};
+$('#pdots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goSlot(+b.dataset.i)});
+$('#ptrack').addEventListener('scroll',e=>{const t=e.target;if(t.scrollWidth<=t.clientWidth)return;const c=t.scrollLeft+t.clientWidth/2;let best=0,bd=1e9;SLOTS.forEach((s,i)=>{const d=Math.abs(s.offsetLeft+s.clientWidth/2-c);if(d<bd){bd=d;best=i}});setActive(best);$('#pfill').style.transform=`scaleX(${t.scrollLeft/(t.scrollWidth-t.clientWidth)})`},{passive:true});
+setActive(0);
 
 const TL=[
  {w:'Antes de DAM',t:'Grado Medio en Actividades Comerciales',d:'En las Salesianas de San Vicente, con prácticas en Baobab, una librería y juguetería.'},
@@ -351,7 +374,7 @@ if(window.THREE){
 /* Movimiento */
 if(window.gsap&&window.ScrollTrigger&&!RM){
  gsap.registerPlugin(ScrollTrigger);
- if(window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ if(window.Lenis){const lenis=new Lenis({lerp:.09});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();lenis.scrollTo(id,{offset:-70,duration:1.4})}}))}
  $$('#htitle .ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<span class="ch">${esc(c)}</span>`).join('')});
  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
@@ -361,9 +384,18 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
  $$('.rv').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
  ScrollTrigger.batch('.rvc',{start:'top 90%',onEnter:b=>gsap.from(b,{y:60,opacity:0,duration:1,ease:'back.out(1.4)',stagger:.08})});
  const mm=gsap.matchMedia();
- mm.add('(min-width:900px)',()=>{const tr=$('#ptrack'),dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
-  gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#proyectos',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
-  gsap.from('.pc .pv svg',{scale:1.25,stagger:.1,ease:'none',scrollTrigger:{trigger:'#proyectos',start:'top bottom',end:'top top',scrub:1}})});
+ mm.add('(min-width:900px)',()=>{
+  const tr=$('#ptrack'),vw=()=>document.documentElement.clientWidth,dist=()=>Math.max(0,tr.scrollWidth-vw());
+  const pos=()=>SLOTS.map(s=>Math.min(1,Math.max(0,(s.offsetLeft+s.clientWidth/2-vw()/2)/dist()||0)));
+  const move=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{id:'proj',trigger:'#proyectos',start:'top top',end:()=>'+='+dist()*1.15,pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1,
+   snap:{snapTo:v=>{const p=pos();return p.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a,p[0])},duration:{min:.25,max:.7},delay:.08,ease:'power2.inOut'},
+   onUpdate:s=>{$('#pfill').style.transform=`scaleX(${s.progress})`;const p=pos();let best=0;p.forEach((x,i)=>{if(Math.abs(x-s.progress)<Math.abs(p[best]-s.progress))best=i});setActive(best)}}});
+  gsap.to('#pbig',{xPercent:-35,ease:'none',scrollTrigger:{trigger:'#proyectos',start:'top bottom',end:()=>'+='+(innerHeight+dist()*1.15),scrub:1.5}});
+  SLOTS.forEach((s,i)=>{
+   gsap.fromTo(s,{rotationY:-28,scale:.86,opacity:.35,z:-120,transformPerspective:1100,transformOrigin:'0% 50%'},{rotationY:0,scale:1,opacity:1,z:0,ease:'none',immediateRender:i>0,scrollTrigger:{trigger:s,containerAnimation:move,start:'left 105%',end:'left 55%',scrub:true}});
+   const im=s.querySelector('.pv img,.pv svg');if(im)gsap.fromTo(im,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:s,containerAnimation:move,start:'left right',end:'right left',scrub:true}})});
+  goSlot=i=>{const st=ScrollTrigger.getById('proj');if(!st)return;const y=st.start+(st.end-st.start)*pos()[i];window.__lenis?__lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:'smooth'})};
+  return()=>{goSlot=i=>{const t=$('#ptrack');t.scrollTo({left:SLOTS[i].offsetLeft-(t.clientWidth-SLOTS[i].clientWidth)/2,behavior:'smooth'})}}});
  ScrollTrigger.create({trigger:'#sobre-mi',start:'top 60%',end:'bottom 40%',onToggle:s=>document.body.style.backgroundColor=s.isActive?'#050b1f':''});
  addEventListener('load',()=>ScrollTrigger.refresh());
 }
