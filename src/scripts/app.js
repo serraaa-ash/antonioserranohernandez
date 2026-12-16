@@ -8,10 +8,10 @@ const STACK=['HTML','CSS','JavaScript','Java','SQL Server','n8n','Docker','APIs 
 $('#mtrack').innerHTML=[...STACK,...STACK].map(t=>`<span>${esc(t)}</span>`).join('');
 
 const IC={
- web:'<rect x="5" y="9" width="38" height="30" rx="5" stroke="#9cc3ff" stroke-width="2"/><path d="M5 17h38" stroke="#9cc3ff" stroke-width="2"/><circle cx="11" cy="13" r="1.6" fill="#1f4fd1"/><circle cx="16" cy="13" r="1.6" fill="#1f4fd1"/><rect x="11" y="23" width="14" height="10" rx="2" fill="#1f4fd1"/><path d="M29 24h8M29 29h6" stroke="#9cc3ff" stroke-width="2" stroke-linecap="round"/>',
- auto:'<circle cx="12" cy="12" r="5" stroke="#9cc3ff" stroke-width="2"/><circle cx="36" cy="24" r="5" fill="#1f4fd1"/><circle cx="12" cy="36" r="5" stroke="#9cc3ff" stroke-width="2"/><path d="M17 13c9 1 12 5 14 9M17 35c9-1 12-5 14-9" stroke="#9cc3ff" stroke-width="2" fill="none"/>',
- back:'<ellipse cx="24" cy="11" rx="14" ry="5" stroke="#9cc3ff" stroke-width="2"/><path d="M10 11v13c0 3 6 5 14 5s14-2 14-5V11M10 24v13c0 3 6 5 14 5s14-2 14-5V24" stroke="#9cc3ff" stroke-width="2" fill="none"/><circle cx="33" cy="21" r="2" fill="#1f4fd1"/><circle cx="33" cy="34" r="2" fill="#1f4fd1"/>',
- ia:'<rect x="9" y="14" width="30" height="22" rx="8" stroke="#9cc3ff" stroke-width="2"/><circle cx="18" cy="25" r="3" fill="#1f4fd1"/><circle cx="30" cy="25" r="3" fill="#1f4fd1"/><path d="M24 14V7M20 6h8M5 22v6M43 22v6" stroke="#9cc3ff" stroke-width="2" stroke-linecap="round"/>'
+ web:'<rect x="5" y="9" width="38" height="30" rx="5" stroke="#86a8de" stroke-width="2"/><path d="M5 17h38" stroke="#86a8de" stroke-width="2"/><circle cx="11" cy="13" r="1.6" fill="#1739a0"/><circle cx="16" cy="13" r="1.6" fill="#1739a0"/><rect x="11" y="23" width="14" height="10" rx="2" fill="#1739a0"/><path d="M29 24h8M29 29h6" stroke="#86a8de" stroke-width="2" stroke-linecap="round"/>',
+ auto:'<circle cx="12" cy="12" r="5" stroke="#86a8de" stroke-width="2"/><circle cx="36" cy="24" r="5" fill="#1739a0"/><circle cx="12" cy="36" r="5" stroke="#86a8de" stroke-width="2"/><path d="M17 13c9 1 12 5 14 9M17 35c9-1 12-5 14-9" stroke="#86a8de" stroke-width="2" fill="none"/>',
+ back:'<ellipse cx="24" cy="11" rx="14" ry="5" stroke="#86a8de" stroke-width="2"/><path d="M10 11v13c0 3 6 5 14 5s14-2 14-5V11M10 24v13c0 3 6 5 14 5s14-2 14-5V24" stroke="#86a8de" stroke-width="2" fill="none"/><circle cx="33" cy="21" r="2" fill="#1739a0"/><circle cx="33" cy="34" r="2" fill="#1739a0"/>',
+ ia:'<rect x="9" y="14" width="30" height="22" rx="8" stroke="#86a8de" stroke-width="2"/><circle cx="18" cy="25" r="3" fill="#1739a0"/><circle cx="30" cy="25" r="3" fill="#1739a0"/><path d="M24 14V7M20 6h8M5 22v6M43 22v6" stroke="#86a8de" stroke-width="2" stroke-linecap="round"/>'
 };
 const SERV=[
  {i:'web',t:'Webs a medida para pymes',d:'Webs modernas, rápidas y que se ven bien en móvil, tablet y ordenador. Tú me cuentas tu negocio y yo me encargo del resto.'},
@@ -28,7 +28,7 @@ const PROJ=[
  {v:'drive',play:'https://serraaa-ash.github.io/WorldDrive/',sh:'World Drive',img:'img/drive.webp',t:'World Drive',s:'Proyecto personal · Simulador 3D',d:'Un simulador de conducción por todo el mundo, con un mapa basado en Google Maps a escala real para conducir por calles de verdad.',tags:['3D','JavaScript','Mapas']},
  {v:'video',sh:'Vídeo con IA',img:'img/video.webp',t:'Producción de vídeo con IA',s:'Canales LeakRadar y Shape Decoded',d:'Llevo dos canales de YouTube. Preparo los guiones con ayuda de IA, la voz es sintética y el montaje lo automatizo con ffmpeg.',tags:['ffmpeg','ElevenLabs','IA','Automatización']}
 ];
-const B='#1f4fd1',I='#9cc3ff';
+const B='#1739a0',I='#86a8de';
 const VIS={
  voz:()=>{let r='';for(let k=0;k<34;k++){const h=8+Math.abs(Math.sin(k*.55)*Math.cos(k*.21))*90;r+=`<rect x="${40+k*9.4}" y="${125-h/2}" width="4.6" height="${h}" rx="2.3" fill="${k%5?I:B}" opacity="${.35+h/150}"/>`}return r+`<circle cx="200" cy="125" r="70" fill="none" stroke="${B}" stroke-opacity=".35"/>`},
  web:()=>`<rect x="70" y="40" width="260" height="170" rx="12" fill="#0b1430" stroke="${I}" stroke-opacity=".4"/><path d="M70 66h260" stroke="${I}" stroke-opacity=".4"/><circle cx="86" cy="53" r="4" fill="${B}"/><circle cx="100" cy="53" r="4" fill="${I}" opacity=".5"/><rect x="90" y="84" width="120" height="14" rx="4" fill="${I}"/><rect x="90" y="106" width="90" height="8" rx="4" fill="${I}" opacity=".4"/><rect x="90" y="126" width="64" height="22" rx="11" fill="${B}"/><rect x="226" y="84" width="88" height="106" rx="8" fill="${B}" opacity=".35"/><rect x="250" y="120" width="70" height="110" rx="12" fill="#060914" stroke="${I}" stroke-opacity=".6"/><rect x="260" y="136" width="50" height="8" rx="4" fill="${I}"/><rect x="260" y="152" width="34" height="18" rx="9" fill="${B}"/>`,
@@ -138,9 +138,9 @@ if(window.THREE){
    void main(){vec3 p=position;float d=n(p*1.3)+.5*n(p*2.6+3.);float md=distance(normalize(p).xy,m*1.2);
     p*=1.65+d*.22+smoothstep(.9,0.,md)*.35;vA=.35+.65*smoothstep(-.6,.9,d);
     vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(2.2+r*3.2)*px*(5./-mv.z);gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;vec3 c=mix(vec3(.12,.31,.82),vec3(.61,.76,1.),vA);gl_FragColor=vec4(c,min(1.,(1.-d*2.)*vA*1.5));}`});
+  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;vec3 c=mix(vec3(.09,.22,.63),vec3(.53,.66,.87),vA);gl_FragColor=vec4(c,min(1.,(1.-d*2.)*vA*1.5));}`});
  const P=new THREE.Points(G,M);S.add(P);
- const W=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6,2)),new THREE.LineBasicMaterial({color:0x1f4fd1,transparent:true,opacity:.2}));S.add(W);
+ const W=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6,2)),new THREE.LineBasicMaterial({color:0x1739a0,transparent:true,opacity:.2}));S.add(W);
  const grp=new THREE.Group();grp.add(P,W);S.add(grp);
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;grp.position.x=w>860?1.6:0;grp.position.y=w>860?0:(w<600?1.9:1.4);C.position.z=w>860?6.2:(w<600?9:7.6);C.updateProjectionMatrix()};
  const ro=new ResizeObserver(size);ro.observe(cv);size();
@@ -194,7 +194,7 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
    .to(bars[1],{scaleX:1,duration:2.2,ease:'none'},'s2')
    .addLabel('s3');showStep(2,'s3');
   t.from('.nd',{x:60,opacity:0,scale:.7,duration:.6,stagger:.18,ease:'back.out(2)'},'s3').from('#lk path:not(.flow)',{strokeDasharray:'400 400',strokeDashoffset:400,duration:.8,stagger:.15},'s3+=.3').to('#lk .flow',{opacity:1,duration:.4},'s3+=1.2')
-   .to('.nd',{borderColor:'#9cc3ff',duration:.4,stagger:.1},'s3+=1.3')
+   .to('.nd',{borderColor:'#86a8de',duration:.4,stagger:.1},'s3+=1.3')
    .to(bars[2],{scaleX:1,duration:2,ease:'none'},'s3')
    .addLabel('s4');showStep(3,'s4');
   t.call(()=>$('#live').classList.add('on'),null,'s4+=.2').call(()=>$('#live').classList.remove('on'),null,'s4+=.15')

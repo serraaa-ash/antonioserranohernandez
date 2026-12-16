@@ -3,7 +3,7 @@ if(!window.THREE||!window.gsap||!window.ScrollTrigger)return;
 const sec=document.getElementById('devices'),cv=document.getElementById('dvgl');if(!sec||!cv)return;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
 const isMob=()=>innerWidth<900;
-const C={bg:'#04050a',bg2:'#0a0d18',blue:'#1f4fd1',ice:'#9cc3ff',ink:'#eef2ff',mut:'#9aa3bd',line:'rgba(156,195,255,.16)'};
+const C={bg:'#04050a',bg2:'#0a0d18',blue:'#1739a0',ice:'#86a8de',ink:'#eef2ff',mut:'#9aa3bd',line:'rgba(134,168,222,.16)'};
 const IMG={};[['foto','foto.jpg'],['voz','img/voz.webp'],['web','img/web.webp'],['drive','img/drive.webp'],['video','img/video.webp']].forEach(([k,s])=>{const i=new Image();i.src=s;IMG[k]=i});
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
 
@@ -27,7 +27,7 @@ class DeviceScreen{
   this.tex.needsUpdate=true}
  sec(i,t){const x=this.x,W=this.w,H=this.h,m=this.mob;
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
-  const g=x.createRadialGradient(W*.7,H*.35,10,W*.7,H*.35,W*.8);g.addColorStop(0,'rgba(31,79,209,.22)');g.addColorStop(1,'rgba(4,5,10,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W*.7,H*.35,10,W*.7,H*.35,W*.8);g.addColorStop(0,'rgba(23,57,160,.22)');g.addColorStop(1,'rgba(4,5,10,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
   this.nav(t);[this.s0,this.s1,this.s2,this.s3,this.s4][i].call(this,x,W,H,m,t)}
  nav(t){const x=this.x,W=this.w,m=this.mob,y=m?44:26;
   x.save();x.shadowColor=C.blue;x.shadowBlur=12;x.fillStyle=C.blue;rr(x,m?18:40,y,m?30:36,m?30:36,8);x.fill();x.restore();
@@ -36,11 +36,11 @@ class DeviceScreen{
   else{font(x,700,15,'s');x.fillStyle=C.ink;x.fillText('Antonio Serrano',88,y+23);font(x,500,14,'m');x.fillStyle=C.mut;['Servicios','Cómo trabajo','Demo','Proyectos'].forEach((l,k)=>x.fillText(l,W-560+k*104,y+23));font(x,700,14,'m');btn(x,W-140,y,100,36,'Contacto',true)}}
  s0(x,W,H,m,t){
   if(m){const py=92;x.save();x.shadowColor=C.blue;x.shadowBlur=30;cover(x,IMG.foto,W*.5-95,py,190,250,20);x.restore();x.strokeStyle=C.blue;x.lineWidth=2;rr(x,W*.5-95,py,190,250,20);x.stroke();
-   for(let k=0;k<26;k++){const a=t*.5+k*.24,r=140+Math.sin(k*3.1+t)*16;x.fillStyle=`rgba(156,195,255,${.25+.5*((k*7)%5)/5})`;x.beginPath();x.arc(W*.5+Math.cos(a)*r*.95,py+125+Math.sin(a)*r*.75,1.6,0,7);x.fill()}
+   for(let k=0;k<26;k++){const a=t*.5+k*.24,r=140+Math.sin(k*3.1+t)*16;x.fillStyle=`rgba(134,168,222,${.25+.5*((k*7)%5)/5})`;x.beginPath();x.arc(W*.5+Math.cos(a)*r*.95,py+125+Math.sin(a)*r*.75,1.6,0,7);x.fill()}
    font(x,800,50,'s');x.fillStyle=C.ink;x.fillText('Antonio',22,410);x.strokeStyle=C.ice;x.lineWidth=1.4;x.strokeText('Serrano',22,462);
    font(x,600,16,'s');x.fillStyle=C.ice;x.fillText('Webs y automatización',22,500);bars(x,22,522,[330,300,250],18,7);font(x,700,14,'m');btn(x,22,590,124,42,'Escríbeme',true,14);btn(x,156,590,130,42,'Ver proyectos');
    x.fillStyle='rgba(10,13,24,.9)';rr(x,W*.5-80,py+232,160,30,15);x.fill();x.fillStyle='#3dff9a';x.beginPath();x.arc(W*.5-62,py+247,4,0,7);x.fill();font(x,600,11,'m');x.fillStyle=C.ink;x.fillText('Disponible para proyectos',W*.5-52,py+251);return}
-  for(let k=0;k<70;k++){const a=t*.35+k*.09,r=250+Math.sin(k*2.3+t*.8)*30;x.fillStyle=`rgba(156,195,255,${.2+.5*((k*5)%7)/7})`;x.beginPath();x.arc(940+Math.cos(a)*r,410+Math.sin(a)*r*.82,1.8,0,7);x.fill()}
+  for(let k=0;k<70;k++){const a=t*.35+k*.09,r=250+Math.sin(k*2.3+t*.8)*30;x.fillStyle=`rgba(134,168,222,${.2+.5*((k*5)%7)/7})`;x.beginPath();x.arc(940+Math.cos(a)*r,410+Math.sin(a)*r*.82,1.8,0,7);x.fill()}
   font(x,800,112,'s');x.fillStyle=C.ink;x.fillText('Antonio',70,330);x.strokeStyle=C.ice;x.lineWidth=2;x.strokeText('Serrano',70,440);
   font(x,600,26,'s');x.fillStyle=C.ice;x.fillText('Webs y automatización para pymes',72,500);bars(x,72,532,[480,440,360],22,9);
   font(x,700,17,'m');btn(x,72,620,160,54,'Escríbeme',true,22);btn(x,246,620,170,54,'Ver proyectos');
@@ -56,8 +56,8 @@ class DeviceScreen{
   const N=m?[[120,190,'Nuevo pedido'],[120,268,'Revisar stock'],[30,346,'Crear factura'],[30,424,'Avisar al cliente'],[210,346,'Pedir proveedor'],[210,424,'Stock repuesto']]:[[90,420,'Nuevo pedido'],[330,420,'Revisar stock'],[570,330,'Crear factura'],[810,330,'Avisar al cliente'],[570,510,'Pedir proveedor'],[810,510,'Stock repuesto']];
   const nw=m?150:200,nh=m?52:62,seq=[0,1,2,3],ph=(t*.9)%5,step=Math.floor(ph);
   const ctr=k=>[N[k][0]+nw/2,N[k][1]+nh/2],link=(a,b)=>{const[ax,ay]=ctr(a),[bx,by]=ctr(b);return[ax,ay,bx,by]};
-  [[0,1],[1,2],[2,3],[1,4],[4,5]].forEach(([a,b])=>{const[ax,ay,bx,by]=link(a,b);x.strokeStyle='rgba(156,195,255,.25)';x.setLineDash([5,7]);x.lineWidth=2;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke();x.setLineDash([])});
-  N.forEach(([px,py,l],k)=>{const on=seq.indexOf(k)>-1&&seq.indexOf(k)<=step;x.fillStyle=on?'#10307a':'#0a1226';rr(x,px,py,nw,nh,12);x.fill();x.strokeStyle=on?C.ice:'rgba(156,195,255,.25)';x.lineWidth=1.5;rr(x,px,py,nw,nh,12);x.stroke();font(x,600,m?13:17,'m');x.fillStyle=on?'#fff':C.mut;x.textAlign='center';x.fillText(l,px+nw/2,py+nh/2+6);x.textAlign='left'});
+  [[0,1],[1,2],[2,3],[1,4],[4,5]].forEach(([a,b])=>{const[ax,ay,bx,by]=link(a,b);x.strokeStyle='rgba(134,168,222,.25)';x.setLineDash([5,7]);x.lineWidth=2;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke();x.setLineDash([])});
+  N.forEach(([px,py,l],k)=>{const on=seq.indexOf(k)>-1&&seq.indexOf(k)<=step;x.fillStyle=on?'#10307a':'#0a1226';rr(x,px,py,nw,nh,12);x.fill();x.strokeStyle=on?C.ice:'rgba(134,168,222,.25)';x.lineWidth=1.5;rr(x,px,py,nw,nh,12);x.stroke();font(x,600,m?13:17,'m');x.fillStyle=on?'#fff':C.mut;x.textAlign='center';x.fillText(l,px+nw/2,py+nh/2+6);x.textAlign='left'});
   if(step<3){const[ax,ay,bx,by]=link(seq[step],seq[step+1]),f=ph-step;x.save();x.shadowColor=C.blue;x.shadowBlur=14;x.fillStyle=C.ice;x.beginPath();x.arc(ax+(bx-ax)*f,ay+(by-ay)*f,m?6:7,0,7);x.fill();x.restore()}
   const L=['Pedido recibido: 3 × Grifo monomando','Stock reservado. Quedan 3 unidades','Factura F-0001 generada','Correo de confirmación enviado'];
   const bx=m?22:90,by=m?500:620,bw=m?346:920,bh=m?120:140;x.fillStyle='#03040a';rr(x,bx,by,bw,bh,14);x.fill();x.strokeStyle=C.line;rr(x,bx,by,bw,bh,14);x.stroke();
@@ -69,7 +69,7 @@ class DeviceScreen{
   const off=(t*60)%(300*4);for(let k=-1;k<6;k++){const q=((k%4)+4)%4,px=72+k*300-off%300-Math.floor(off/300)*0;const ox=72+k*300-(off%300);x.fillStyle=C.bg2;rr(x,ox,280,280,400,18);x.fill();x.strokeStyle=C.line;rr(x,ox,280,280,400,18);x.stroke();
    const idx=(q+Math.floor(off/300))%4;cover(x,IMG[P[idx][0]],ox,280,280,176,18);font(x,700,20,'s');x.fillStyle=C.ink;wrap(x,P[idx][1],ox+18,494,244,26);bars(x,ox+18,560,[230,200,150],20,8)}}
  s4(x,W,H,m,t){const pulse=18+Math.sin(t*3)*12;x.textAlign='center';
-  const g=x.createRadialGradient(W/2,H*.48,10,W/2,H*.48,W*(m?.9:.45));g.addColorStop(0,'rgba(31,79,209,.35)');g.addColorStop(1,'rgba(4,5,10,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W/2,H*.48,10,W/2,H*.48,W*(m?.9:.45));g.addColorStop(0,'rgba(23,57,160,.35)');g.addColorStop(1,'rgba(4,5,10,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
   font(x,800,m?58:120,'s');x.fillStyle=C.ink;x.fillText('¿Hablamos?',W/2,m?330:380);
   font(x,500,m?15:20,'m');x.fillStyle=C.mut;x.fillText(m?'Escríbeme y te respondo pronto.':'Si tienes un negocio y quieres una web nueva, escríbeme.',W/2,m?370:440);
   font(x,700,m?18:36,'s');const gr=x.createLinearGradient(W/2-200,0,W/2+200,0);gr.addColorStop(0,C.ink);gr.addColorStop(.5,C.ice);gr.addColorStop(1,C.blue);x.fillStyle=gr;x.fillText('antoniosh0411@gmail.com',W/2,m?420:510);
@@ -82,10 +82,10 @@ R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.
 const S=new THREE.Scene(),CAM=new THREE.PerspectiveCamera(30,1,.1,100);CAM.position.set(0,.55,9);CAM.lookAt(0,0,0);
 {const es=new THREE.Scene(),pm=new THREE.PMREMGenerator(R);es.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:0x0b0d14,side:THREE.BackSide})));
  const panel=(w,h,c,i,p,r)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);es.add(m)};
- panel(9,3,0xffffff,4,[-5,6,4]);panel(4,8,0xffffff,2.2,[7,2,-2]);panel(6,2,0x1f4fd1,3,[-6,-1,-6]);panel(10,1.2,0xffffff,1.6,[0,7,-6]);
+ panel(9,3,0xffffff,4,[-5,6,4]);panel(4,8,0xffffff,2.2,[7,2,-2]);panel(6,2,0x1739a0,3,[-6,-1,-6]);panel(10,1.2,0xffffff,1.6,[0,7,-6]);
  S.environment=pm.fromScene(es,.04).texture;pm.dispose()}
 const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-4,6,5);S.add(key);
-const rim=new THREE.DirectionalLight(0x3f6bd9,1.2);rim.position.set(5,2,-5);S.add(rim);S.add(new THREE.AmbientLight(0x404a66,.35));
+const rim=new THREE.DirectionalLight(0x2c4fb0,1.2);rim.position.set(5,2,-5);S.add(rim);S.add(new THREE.AmbientLight(0x404a66,.35));
 const MAT={
  alu:new THREE.MeshPhysicalMaterial({color:0x0e0f12,metalness:.9,roughness:.42,clearcoat:.2,clearcoatRoughness:.45,envMapIntensity:.55}),
  alu2:new THREE.MeshPhysicalMaterial({color:0x08090b,metalness:.6,roughness:.6,envMapIntensity:.5}),
@@ -207,7 +207,7 @@ if(pcv){const B=window.__B||(window.__B={enter:1,wire:1,blocks:1,img:1,cards:1,p
    else{x.fillStyle='#000';rr(x,W/2-50,14,100,28,14);x.fill()}
    const P=r=>[r[0]*W/100,top+r[1]*ch/100,r[2]*W/100,r[3]*ch/100];
    const Ly=m?{nav:[6,3,88,6],t1:[8,14,70,6],t2:[8,23,60,3],t3:[8,28,45,3],btn:[8,35,35,6],img:[8,45,84,24],c1:[8,74,40,16],c2:[52,74,40,16]}:{nav:[5,6,90,7],t1:[6,22,42,9],t2:[6,35,34,4],t3:[6,42,28,4],btn:[6,52,16,8],img:[54,20,40,44],c1:[5,72,28,20],c2:[36,72,28,20],c3:[67,72,28,20]};
-   if(!m&&B.wire>0){x.save();x.globalAlpha=Math.min(1,B.wire)*(1-B.blocks*.85);x.strokeStyle='rgba(156,195,255,.55)';x.setLineDash([10,10]);x.lineWidth=2;Object.values(Ly).forEach(r=>{const[a,b,c,d]=P(r);x.strokeRect(a,b,c,d)});x.restore();
+   if(!m&&B.wire>0){x.save();x.globalAlpha=Math.min(1,B.wire)*(1-B.blocks*.85);x.strokeStyle='rgba(134,168,222,.55)';x.setLineDash([10,10]);x.lineWidth=2;Object.values(Ly).forEach(r=>{const[a,b,c,d]=P(r);x.strokeRect(a,b,c,d)});x.restore();
     if(B.blocks<.05&&Math.floor(t*2)%2){const[a,b,,d]=P(Ly.t1);x.fillStyle=C.ice;x.fillRect(a,b,3,d)}}
    const e=B.blocks,bar=(r,c,k)=>{const[a,b,w,d]=P(r);x.fillStyle=c;rr(x,a,b,w*Math.min(1,e*k),d,Math.min(10,d/2));x.fill()};
    if(e>0){bar(Ly.nav,'#0d1733',1);bar(Ly.t1,'#eef2ff',1.3);bar(Ly.t2,'#3a4668',1.1);bar(Ly.t3,'#3a4668',1);
