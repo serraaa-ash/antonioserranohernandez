@@ -1,0 +1,8 @@
+<style is:global>
+#loader{position:fixed;inset:0;z-index:300;contain:strict;background:#020309;display:grid;place-content:center;gap:22px;clip-path:inset(0 0 0 0)}
+.lw{display:flex;align-items:baseline;gap:18px;font:800 clamp(64px,12vw,150px)/1 Sora,sans-serif;letter-spacing:-.04em}
+.lw b{color:var(--blue);text-shadow:none}.lw span{color:transparent;-webkit-text-stroke:1.5px var(--ice);font-variant-numeric:tabular-nums;min-width:3ch}
+.lbar{height:2px;background:var(--line);overflow:hidden}.lbar i{display:block;height:100%;background:var(--ice);transform-origin:0 50%;transform:scaleX(0)}
+</style>
+<div id="loader" aria-hidden="true"><div class="lw"><b>AS</b><span id="lnum">0</span></div><div class="lbar"><i id="lbar"></i></div></div>
+

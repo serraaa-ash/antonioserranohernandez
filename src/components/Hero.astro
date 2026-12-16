@@ -1,0 +1,36 @@
+<style is:global>
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px max(5vw,18px) 60px;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:none}
+.hgrid{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ch{display:inline-block}
+.hero h1 .ln:last-child{color:transparent;-webkit-text-stroke:1.5px var(--ice)}
+.role{font:500 clamp(18px,2vw,22px) Sora,sans-serif;color:var(--ice);margin:22px 0 14px}
+.hero .lead{margin:0 0 30px}#rot{color:var(--ink)}.caret{display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.15em;background:var(--blue);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pic{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:3/4;border-radius:16px;padding:0;border:1px solid var(--line);box-shadow:none}
+.chip{position:absolute;z-index:3;padding:9px 15px;border-radius:8px;background:rgba(10,13,24,.82);border:1px solid rgba(156,195,255,.3);font:700 13px Manrope,sans-serif;white-space:nowrap;box-shadow:none;animation:fl 4s ease-in-out infinite}.chip:nth-of-type(2){animation-delay:-1s}.chip:nth-of-type(3){animation-delay:-2s}.chip:nth-of-type(4){animation-delay:-3s}@keyframes fl{50%{translate:0 -12px}}
+@media(max-width:860px){.chip{font-size:12px;padding:6px 10px}.chip:nth-of-type(1){left:-8%!important;top:6%!important}.chip:nth-of-type(2){right:-8%!important;top:30%!important}.chip:nth-of-type(3){right:-8%!important;bottom:22%!important}.chip:nth-of-type(4){left:-8%!important;top:54%!important}}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block;filter:saturate(.9) contrast(1.05)}
+.pic .tag{position:absolute;left:-18px;bottom:28px;padding:10px 16px;border-radius:14px;background:rgba(10,13,24,.82);border:1px solid var(--line);font:500 14px Manrope,sans-serif;display:flex;gap:8px;align-items:center}
+.pic .tag i{width:9px;height:9px;border-radius:50%;background:#3dff9a;box-shadow:none}
+.scrollhint{position:absolute;z-index:2;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:1.5px solid var(--line);border-radius:20px}
+.scrollhint::before{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ice);animation:sh 1.8s var(--ease) infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.pic{width:min(78%,320px);order:-1}.pic .tag{left:50%;translate:-50% 0;bottom:-16px;white-space:nowrap}.scrollhint{display:none}}
+</style>
+<header class="hero" id="inicio">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hgrid">
+    <div>
+      <h1 id="htitle"><span class="ln">Antonio</span><span class="ln">Serrano</span></h1>
+      <p class="role"><span id="rot">Webs a medida</span> para pymes<span class="caret" aria-hidden="true"></span></p>
+      <p class="lead">Hago páginas web a medida y automatizo procesos de compra para que tu negocio funcione mejor y pierdas menos tiempo en tareas repetitivas. También me encargo del backend: APIs, bases de datos e integraciones.</p>
+      <div class="ctas"><a class="btn pri mag" href="#contacto">Escríbeme</a></div>
+    </div>
+    <div class="pic" id="pic"><img src="foto.jpg" alt="Foto de Antonio Serrano con traje azul marino" width="720" height="960"><div class="tag"><i></i>Disponible para proyectos</div>
+      <span class="chip" data-d="1.4" style="left:-22%;top:10%">Automatización</span><span class="chip" data-d="-1" style="right:-16%;top:26%">APIs y webhooks</span><span class="chip" data-d="1.8" style="right:-12%;bottom:30%">Webs a medida</span><span class="chip" data-d="-1.6" style="left:-14%;top:48%">IA</span></div>
+  </div>
+  <div class="scrollhint" aria-hidden="true"></div>
+</header>
+

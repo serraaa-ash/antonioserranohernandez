@@ -1,0 +1,66 @@
+<style is:global>
+#proceso{min-height:100svh;display:flex;align-items:center;padding-block:90px 40px;overflow:hidden}
+.pgrid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%}
+.stepwrap{position:relative;min-height:230px;margin-top:34px}
+.step{position:absolute;inset:0 0 auto}.step h3{font:700 clamp(24px,2.4vw,32px)/1.1 Sora,sans-serif;margin-bottom:12px}.step p{margin:0;color:var(--mut);font-size:17px;max-width:40ch}
+.step .k{display:block;font-size:14px;color:var(--ice);margin-bottom:10px}
+.sbar{display:flex;gap:8px;margin-top:8px}.sbar i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}.sbar i b{position:absolute;inset:0;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
+.stage{position:relative;perspective:1600px}
+#tilt{position:relative;transform-style:preserve-3d}
+#scene{position:relative;aspect-ratio:1000/700;transform-style:preserve-3d}
+#scene>*{position:absolute}
+.bw{left:4%;top:11.4%;width:66%;height:68.6%;border-radius:14px;background:#070c1c;border:1px solid rgba(156,195,255,.25);overflow:hidden;box-shadow:none;transition:box-shadow .6s}
+.bwbar{height:9%;display:flex;align-items:center;gap:6px;padding:0 3%;border-bottom:1px solid var(--line);background:#0a1226}
+.bwbar i{width:9px;height:9px;border-radius:50%;background:#1e2a4a}.bwbar i:first-child{background:#2b6cff}
+.url{margin-left:3%;flex:1;max-width:46%;height:52%;border-radius:8px;background:#060914;font-size:11px;color:var(--mut);display:flex;align-items:center;padding:0 10px}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--mut)}.live s{width:8px;height:8px;border-radius:50%;background:#33405e;text-decoration:none}
+.live.on{color:#3dff9a}.live.on s{background:#3dff9a;box-shadow:none}
+.bwbody{position:relative;height:91%}
+.wire{position:absolute;inset:0;width:100%;height:100%}.wire path{fill:none;stroke:rgba(156,195,255,.35);stroke-width:1;stroke-dasharray:4 5}
+.blk{position:absolute;border-radius:6px}
+.b-nav{left:5%;top:6%;width:90%;height:7%;background:#0d1733}
+.b-t1{left:6%;top:22%;width:42%;height:9%;background:#eef2ff}
+.b-t2{left:6%;top:35%;width:34%;height:4%;background:#3a4668}.b-t3{left:6%;top:42%;width:28%;height:4%;background:#3a4668}
+.b-btn{left:6%;top:52%;width:16%;height:8%;border-radius:20px;background:var(--blue);box-shadow:none}
+.b-img{left:54%;top:20%;width:40%;height:44%;background:url(img/web.webp) center/cover,#11214d;border-radius:10px}
+.b-c{top:72%;width:28%;height:20%;background:#0d1733;border:1px solid var(--line)}.b-c1{left:5%}.b-c2{left:36%}.b-c3{left:67%}
+.caret{left:6%;top:22%;width:2px;height:9%;background:var(--ice);animation:bl 1s steps(1) infinite}
+.ph{left:58%;top:40%;width:15%;height:54%;border-radius:18px;background:#070c1c;border:2px solid rgba(156,195,255,.4);overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.ph .blk{left:10%;width:80%}.ph .p1{top:8%;height:5%;background:#0d1733}.ph .p2{top:20%;height:26%;background:url(img/web.webp) center/cover;border-radius:8px}.ph .p3{top:52%;height:6%;background:#eef2ff}.ph .p4{top:62%;height:4%;background:#3a4668}.ph .p5{top:74%;width:50%;height:8%;border-radius:20px;background:var(--blue)}
+#pgl{left:-6%;top:-4%;width:112%;height:108%}
+.links{inset:0;width:100%;height:100%;overflow:visible}.links path{fill:none;stroke:rgba(156,195,255,.35);stroke-width:2}.links .flow{stroke:var(--ice);stroke-width:2.5;stroke-dasharray:6 22;animation:fl2 1.2s linear infinite;opacity:0}
+@keyframes fl2{to{stroke-dashoffset:-28}}
+.nd{left:79%;width:19%;height:10%;display:flex;align-items:center;gap:8px;padding:0 4%;border-radius:12px;background:rgba(10,18,38,.92);border:1px solid rgba(156,195,255,.35);font:700 clamp(11px,1vw,14px) Manrope,sans-serif;box-shadow:none}
+.nd svg{width:22%;max-width:22px;flex:none}
+.nd1{top:8%}.nd2{top:31%}.nd3{top:54%}.nd4{top:77%}
+.toasts{left:9%;bottom:26%;width:34%;display:grid;gap:8px}
+.toast{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(238,242,255,.96);color:#0a0f22;font:700 clamp(11px,1vw,13.5px)/1.25 Manrope,sans-serif;box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
+.toast b{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:13px}
+.toast small{display:block;font-weight:500;color:#4b5675}
+@media(max-width:600px){#scene{aspect-ratio:1/1.05}.links{display:none}#pgl{left:0;top:0;width:100%;height:60%}
+ .nd{width:48%;height:12%;font-size:13px;padding:0 4%}.nd1{left:0;top:62%}.nd2{left:52%;top:62%}.nd3{left:0;top:78%}.nd4{left:52%;top:78%}
+ .toasts{left:4%;bottom:auto;top:22%;width:74%;gap:6px}.toast{font-size:12.5px;padding:8px 10px}.bwbar i{width:7px;height:7px}.url{font-size:10px}.live{font-size:10px}}
+@media(max-width:899px){.pgrid{grid-template-columns:1fr}.stepwrap{min-height:0}.step{position:relative;margin-bottom:22px}#proceso{min-height:0}}
+</style>
+<section class="band" id="proceso" data-bg="#060b1f"><div class="wrap pgrid">
+  <div>
+    <h2 class="rv">Así trabajo contigo</h2>
+    <div class="stepwrap">
+      <div class="step"><span class="k">Primero</span><h3>Me cuentas tu negocio</h3><p>Hablamos de cómo trabajas, qué vendes y qué tareas te quitan más tiempo.</p></div>
+      <div class="step"><span class="k">Después</span><h3>Diseño tu web</h3><p>Una web a tu medida, pensada para que tus clientes te encuentren y te escriban.</p></div>
+      <div class="step"><span class="k">Luego</span><h3>Automatizo lo repetitivo</h3><p>Conecto la web con tus pedidos, tu stock y tus facturas para que todo vaya solo.</p></div>
+      <div class="step"><span class="k">Y al final</span><h3>Lo lanzamos y lo cuido</h3><p>La publico, compruebo que todo funciona y sigo ahí si necesitas cambios.</p></div>
+    </div>
+    <div class="sbar" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+  <div class="stage" aria-hidden="true"><div id="tilt"><div id="scene">
+    <svg class="links" viewBox="0 0 1000 700" preserveAspectRatio="none"><g id="lk"></g></svg>
+    <canvas id="pgl" aria-hidden="true"></canvas><span id="live" hidden></span>
+    <div class="nd nd1">Pedidos</div>
+    <div class="nd nd2">Stock</div>
+    <div class="nd nd3">Facturas</div>
+    <div class="nd nd4">Avisos</div>
+    <div class="toasts"><div class="toast"><b>✓</b><span>Entra un pedido<small>Se apunta solo</small></span></div><div class="toast"><b>✓</b><span>Se descuenta del stock<small>Sin hacerlo a mano</small></span></div><div class="toast"><b>✓</b><span>La factura sale por correo<small>Al cliente, directamente</small></span></div></div>
+  </div></div></div>
+</div></section>
+

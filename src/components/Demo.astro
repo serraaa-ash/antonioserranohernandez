@@ -1,0 +1,35 @@
+<style is:global>
+.demo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{padding:26px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.panel label{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}.panel label:first-of-type{margin-top:0}
+.panel select,.panel input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#060914;color:var(--ink);font:500 16px Manrope,sans-serif}
+.panel select:focus,.panel input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.panel .ctas{margin-top:20px}
+.stock{display:grid;gap:10px;margin-top:22px}.stock div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.stock i{height:8px;border-radius:4px;background:#121a33;overflow:hidden}.stock i b{display:block;height:100%;background:var(--blue);transition:width .6s var(--ease)}.stock i b.low{background:#ff5d7a}
+.stock span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.flow{position:relative;border-radius:14px;border:1px solid var(--line);background:var(--bg2);padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.node rect{fill:#0a1226;stroke:rgba(156,195,255,.25);transition:fill .3s,stroke .3s}.node text{fill:var(--mut);font:600 13px Manrope,sans-serif;transition:fill .3s}
+.node.on rect{fill:#10307a;stroke:var(--ice)}.node.on text{fill:#fff}.node.warn rect{fill:#4a1222;stroke:#ff5d7a}
+.wire{fill:none;stroke:rgba(156,195,255,.18);stroke-width:2;stroke-dasharray:4 6}
+.pulse{fill:var(--ice)}
+.log{margin-top:14px;height:150px;overflow:auto;padding:12px 14px;border-radius:14px;background:#03040a;border:1px solid var(--line);font:14px/1.7 Manrope,system-ui,sans-serif;color:#b7c6ea}
+.log p{margin:0}.log time{color:var(--blue);margin-right:8px}.log .ok{color:#3dff9a}.log .bad{color:#ff5d7a}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+</style>
+<section class="band" id="demo" data-bg="#040a1c"><div class="wrap">
+  <div class="shead"><h2 class="rv">Pruébalo: un pedido<br>que se gestiona solo</h2><p class="lead rv">Así funcionan mis automatizaciones: sirven para casi cualquier negocio. Elige un sector, lanza un pedido y mira cómo el sistema revisa el stock, hace la factura, avisa al cliente y pide al proveedor cuando algo se acaba.</p></div>
+  <div class="demo">
+    <form class="panel" id="dform">
+      <label for="dsec">Sector</label><select id="dsec"></select>
+      <label for="dprod">Producto</label><select id="dprod"></select>
+      <label for="dqty">Unidades</label><input id="dqty" type="number" min="1" max="20" value="3" inputmode="numeric">
+      <div class="ctas"><button class="btn pri mag" type="submit" id="drun">Lanzar pedido</button><button class="btn mag" type="button" id="dreset">Reiniciar</button></div>
+      <div class="stock" id="dstock"></div>
+    </form>
+    <div class="flow"><svg id="dsvg" viewBox="0 0 640 300" role="img" aria-label="Diagrama del flujo de un pedido automatizado"></svg><div class="log" id="dlog" aria-live="polite"></div></div>
+  </div>
+</div></section>
+

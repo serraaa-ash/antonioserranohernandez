@@ -1,0 +1,23 @@
+<style is:global>
+.trail{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}.trail img{position:absolute;width:200px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;translate:-50% -50%}
+.ct .wrap{position:relative;z-index:1}
+.ct{text-align:center;position:relative;overflow:hidden}
+.ct::before{content:none}
+.ct .wrap{position:relative}.ct h2{font-size:clamp(44px,9vw,120px);font-weight:800;letter-spacing:-.04em}
+.ct .lead{margin:22px auto 34px}
+.mail{display:inline-block;font:700 clamp(20px,3.6vw,40px) Sora,sans-serif;text-decoration:none;overflow-wrap:anywhere;color:var(--ink);border-bottom:2px solid var(--blue);padding-bottom:4px}
+.mail:hover{color:var(--ice)}
+.ct .ctas{justify-content:center;margin-top:34px}
+#copied{display:block;min-height:24px;margin-top:12px;color:#3dff9a;font-size:14px}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:14px}
+footer .legal{flex-basis:100%;font-size:12px;opacity:.7;max-width:80ch}footer a{text-decoration:none}footer a:hover{color:var(--ice)}
+</style>
+<section class="band ct" id="contacto" data-bg="#04050a"><div class="wrap">
+  <h2 class="rv">¿Hablamos?</h2>
+  <p class="lead rv">Si tienes un negocio y quieres una web nueva, automatizar pedidos o conectar tus herramientas, escríbeme y te respondo lo antes posible.</p>
+  <a class="mail" href="mailto:antoniosh0411@gmail.com">antoniosh0411@gmail.com</a>
+  <div class="ctas"><a class="btn pri mag" href="mailto:antoniosh0411@gmail.com?subject=Quiero%20hablar%20de%20un%20proyecto">Enviar un correo</a><button class="btn mag" id="copy" type="button">Copiar correo</button><a class="btn mag" href="https://github.com/serraaa-ash" target="_blank" rel="noopener">GitHub</a></div>
+  <span id="copied" role="status"></span>
+</div></section>
+<footer><span>© <span id="yr"></span> Antonio Serrano · Sevilla</span><a href="#inicio">Volver arriba</a><small class="legal">Avisos: los dispositivos 3D están modelados con código y no representan productos de ninguna marca. La demo de pedidos es una simulación con datos inventados. Las imágenes de los proyectos están generadas con IA.</small></footer>
+

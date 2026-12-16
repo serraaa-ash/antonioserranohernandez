@@ -1,0 +1,8 @@
+<style is:global>
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg2)}
+.mtrack{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font:500 clamp(18px,2.2vw,26px) Sora,sans-serif;color:var(--mut)}
+.mtrack span{display:flex;align-items:center;gap:44px;white-space:nowrap}.mtrack span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.marq:hover .mtrack{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-label="Tecnologías con las que trabajo"><div class="mtrack" id="mtrack"></div></div>
+

@@ -1,0 +1,18 @@
+<style is:global>
+#sobre-mi .ab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px)}
+.ab p{color:var(--mut);font-size:17px}.ab p strong{color:var(--ink);font-weight:700}
+.tlw{position:relative}.tlline{position:absolute;left:-1px;top:0;width:2px;height:100%;background:var(--blue);transform-origin:top;box-shadow:none;z-index:1}
+.tl{list-style:none;margin:0;padding:0}.tlw::before{content:"";position:absolute;left:-.5px;top:0;width:1px;height:100%;background:var(--line)}
+.tl li{position:relative;padding:0 0 34px 30px}.tl li::before{content:"";position:absolute;z-index:2;box-sizing:border-box;left:-5.5px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:none}
+.tl time{font-size:13px;color:var(--ice)}.tl h3{font-size:20px;font-weight:700;margin:4px 0 6px}.tl p{margin:0;font-size:16px}
+@media(max-width:860px){#sobre-mi .ab{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sobre-mi" data-bg="#050b1f"><div class="wrap ab">
+  <div>
+    <h2 class="rv">Sobre mí</h2>
+    <p class="rv">Soy de Sevilla y vengo del mundo comercial: estudié Actividades Comerciales e hice prácticas de cara al público, así que sé lo que necesita un negocio pequeño para vender. Ahora estoy en el <strong>Grado Superior de DAM</strong> y en un <strong>máster de Inteligencia Artificial y Big Data</strong>.</p>
+    <p class="rv">Lo que más me gusta es juntar las dos cosas: entender cómo funciona una empresa y montarle la parte técnica para que vaya sola. Hablo español e inglés (B1, y entiendo bastante más), que pude practicar en mis prácticas en Irlanda.</p>
+  </div>
+  <div class="tlw"><span class="tlline" aria-hidden="true"></span><ol class="tl" id="tl"></ol></div>
+</div></section>
+
