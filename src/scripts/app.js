@@ -26,7 +26,7 @@ const PROJ=[
  {v:'voz',sh:'Asistente de voz',img:'img/voz.webp',t:'Asistente de voz para reservas',s:'Propuesta para un restaurante de Sevilla',d:'Un asistente que coge las llamadas y toma reservas solo. Un webhook recibe la llamada, se entiende lo que pide el cliente, se mira si hay mesa y se apunta la reserva.',tags:['n8n','Vapi','Webhooks','IA']},
  {v:'web',sh:'Webs',img:'img/web.webp',t:'Webs para negocios locales',s:'En marcha · Sevilla',d:'Hago webs para negocios que todavía no tienen. La web es del cliente y, si quiere, yo me encargo de mantenerla.',tags:['HTML','CSS','JavaScript','Diseño responsive']},
  {v:'drive',play:'https://serraaa-ash.github.io/WorldDrive/',sh:'World Drive',img:'img/drive.webp',t:'World Drive',s:'Proyecto personal · Simulador 3D',d:'Un simulador de conducción por todo el mundo, con un mapa basado en Google Maps a escala real para conducir por calles de verdad.',tags:['3D','JavaScript','Mapas']},
- {v:'video',sh:'Vídeo con IA',img:'img/video.webp',t:'Producción de vídeo con IA',s:'Canales LeakRadar y Shape Decoded',d:'Llevo dos canales de YouTube. Preparo los guiones con ayuda de IA, la voz es sintética y el montaje lo automatizo con ffmpeg.',tags:['ffmpeg','ElevenLabs','IA','Automatización']}
+ {v:'video',sh:'Vídeo con IA',img:'img/video.webp',t:'Producción de vídeo con IA',s:'Canal de YouTube',d:'Llevo un canal de YouTube. Preparo los guiones con ayuda de IA, la voz es sintética y el montaje lo automatizo con ffmpeg.',tags:['ffmpeg','ElevenLabs','IA','Automatización']}
 ];
 const B='#1739a0',I='#86a8de';
 const VIS={
