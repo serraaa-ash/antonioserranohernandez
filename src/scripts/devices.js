@@ -3,7 +3,7 @@ if(!window.THREE||!window.gsap||!window.ScrollTrigger)return;
 const sec=document.getElementById('devices'),cv=document.getElementById('dvgl');if(!sec||!cv)return;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
 const isMob=()=>innerWidth<900;
-const C={bg:'#04050a',bg2:'#0a0d18',blue:'#2b6cff',ice:'#9cc3ff',ink:'#eef2ff',mut:'#9aa3bd',line:'rgba(156,195,255,.16)'};
+const C={bg:'#04050a',bg2:'#0a0d18',blue:'#1f4fd1',ice:'#9cc3ff',ink:'#eef2ff',mut:'#9aa3bd',line:'rgba(156,195,255,.16)'};
 const IMG={};[['foto','foto.jpg'],['voz','img/voz.webp'],['web','img/web.webp'],['drive','img/drive.webp'],['video','img/video.webp']].forEach(([k,s])=>{const i=new Image();i.src=s;IMG[k]=i});
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
 
@@ -27,7 +27,7 @@ class DeviceScreen{
   this.tex.needsUpdate=true}
  sec(i,t){const x=this.x,W=this.w,H=this.h,m=this.mob;
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
-  const g=x.createRadialGradient(W*.7,H*.35,10,W*.7,H*.35,W*.8);g.addColorStop(0,'rgba(43,108,255,.22)');g.addColorStop(1,'rgba(4,5,10,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W*.7,H*.35,10,W*.7,H*.35,W*.8);g.addColorStop(0,'rgba(31,79,209,.22)');g.addColorStop(1,'rgba(4,5,10,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
   this.nav(t);[this.s0,this.s1,this.s2,this.s3,this.s4][i].call(this,x,W,H,m,t)}
  nav(t){const x=this.x,W=this.w,m=this.mob,y=m?44:26;
   x.save();x.shadowColor=C.blue;x.shadowBlur=12;x.fillStyle=C.blue;rr(x,m?18:40,y,m?30:36,m?30:36,8);x.fill();x.restore();
@@ -69,7 +69,7 @@ class DeviceScreen{
   const off=(t*60)%(300*4);for(let k=-1;k<6;k++){const q=((k%4)+4)%4,px=72+k*300-off%300-Math.floor(off/300)*0;const ox=72+k*300-(off%300);x.fillStyle=C.bg2;rr(x,ox,280,280,400,18);x.fill();x.strokeStyle=C.line;rr(x,ox,280,280,400,18);x.stroke();
    const idx=(q+Math.floor(off/300))%4;cover(x,IMG[P[idx][0]],ox,280,280,176,18);font(x,700,20,'s');x.fillStyle=C.ink;wrap(x,P[idx][1],ox+18,494,244,26);bars(x,ox+18,560,[230,200,150],20,8)}}
  s4(x,W,H,m,t){const pulse=18+Math.sin(t*3)*12;x.textAlign='center';
-  const g=x.createRadialGradient(W/2,H*.48,10,W/2,H*.48,W*(m?.9:.45));g.addColorStop(0,'rgba(43,108,255,.35)');g.addColorStop(1,'rgba(4,5,10,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W/2,H*.48,10,W/2,H*.48,W*(m?.9:.45));g.addColorStop(0,'rgba(31,79,209,.35)');g.addColorStop(1,'rgba(4,5,10,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
   font(x,800,m?58:120,'s');x.fillStyle=C.ink;x.fillText('¿Hablamos?',W/2,m?330:380);
   font(x,500,m?15:20,'m');x.fillStyle=C.mut;x.fillText(m?'Escríbeme y te respondo pronto.':'Si tienes un negocio y quieres una web nueva, escríbeme.',W/2,m?370:440);
   font(x,700,m?18:36,'s');const gr=x.createLinearGradient(W/2-200,0,W/2+200,0);gr.addColorStop(0,C.ink);gr.addColorStop(.5,C.ice);gr.addColorStop(1,C.blue);x.fillStyle=gr;x.fillText('antoniosh0411@gmail.com',W/2,m?420:510);
@@ -82,10 +82,10 @@ R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.
 const S=new THREE.Scene(),CAM=new THREE.PerspectiveCamera(30,1,.1,100);CAM.position.set(0,.55,9);CAM.lookAt(0,0,0);
 {const es=new THREE.Scene(),pm=new THREE.PMREMGenerator(R);es.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:0x0b0d14,side:THREE.BackSide})));
  const panel=(w,h,c,i,p,r)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);es.add(m)};
- panel(9,3,0xffffff,4,[-5,6,4]);panel(4,8,0xffffff,2.2,[7,2,-2]);panel(6,2,0x2b6cff,3,[-6,-1,-6]);panel(10,1.2,0xffffff,1.6,[0,7,-6]);
+ panel(9,3,0xffffff,4,[-5,6,4]);panel(4,8,0xffffff,2.2,[7,2,-2]);panel(6,2,0x1f4fd1,3,[-6,-1,-6]);panel(10,1.2,0xffffff,1.6,[0,7,-6]);
  S.environment=pm.fromScene(es,.04).texture;pm.dispose()}
 const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-4,6,5);S.add(key);
-const rim=new THREE.DirectionalLight(0x5c8dff,1.2);rim.position.set(5,2,-5);S.add(rim);S.add(new THREE.AmbientLight(0x404a66,.35));
+const rim=new THREE.DirectionalLight(0x3f6bd9,1.2);rim.position.set(5,2,-5);S.add(rim);S.add(new THREE.AmbientLight(0x404a66,.35));
 const MAT={
  alu:new THREE.MeshPhysicalMaterial({color:0x0e0f12,metalness:.9,roughness:.42,clearcoat:.2,clearcoatRoughness:.45,envMapIntensity:.55}),
  alu2:new THREE.MeshPhysicalMaterial({color:0x08090b,metalness:.6,roughness:.6,envMapIntensity:.5}),
