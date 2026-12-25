@@ -137,8 +137,8 @@ if (html.classList.contains('con3d')) {
   const paso = p => { const i = p < 0.235 ? 0 : p < 0.475 ? 1 : p < 0.835 ? 2 : 3; if (i === act) return; act = i; pasos.forEach((l, k) => l.classList.toggle('on', k === i)); };
   ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: s => paso(s.progress) });
   const POSES = {
-    ancho: [{ az: -0.62, el: 0.52, H: 2.7, W: 3.6, tx: 0, ty: 0.42 }, { az: -0.42, el: 0.34, H: 3.1, W: 3.6, tx: 0, ty: 0.78 }, { az: 0.2, el: 0.16, H: 2.95, W: 4.35, tx: 0.42, ty: 0.92 }, { az: -0.38, el: 0.44, H: 5.25, W: 5, tx: 0.5, ty: 1.56 }, { az: 0.1, el: 0.13, H: 2.95, W: 4.3, tx: 0.38, ty: 0.92 }],
-    alto: [{ az: -0.6, el: 0.52, H: 2.4, W: 3.9, tx: 0, ty: 0.35 }, { az: -0.4, el: 0.34, H: 2.6, W: 3.9, tx: 0, ty: 0.78 }, { az: 0.14, el: 0.16, H: 2.6, W: 3.9, tx: 0.18, ty: 0.86 }, { az: -0.34, el: 0.44, H: 4.9, W: 4.85, tx: 0.13, ty: 1.5 }, { az: 0.08, el: 0.13, H: 2.6, W: 3.8, tx: 0.16, ty: 0.86 }],
+    ancho: [{ az: -0.62, el: 0.52, H: 2.9, W: 3.6, tx: 0, ty: 0.08 }, { az: -0.42, el: 0.34, H: 3.1, W: 3.6, tx: 0, ty: 0.78 }, { az: 0.2, el: 0.16, H: 2.95, W: 4.35, tx: 0.42, ty: 0.92 }, { az: -0.38, el: 0.44, H: 5.25, W: 5, tx: 0.5, ty: 1.56 }, { az: 0.1, el: 0.13, H: 2.95, W: 4.3, tx: 0.38, ty: 0.92 }],
+    alto: [{ az: -0.6, el: 0.52, H: 2.4, W: 3.9, tx: 0, ty: 0.12 }, { az: -0.4, el: 0.34, H: 2.6, W: 3.9, tx: 0, ty: 0.78 }, { az: 0.14, el: 0.16, H: 2.6, W: 3.9, tx: 0.18, ty: 0.86 }, { az: -0.34, el: 0.44, H: 4.9, W: 4.85, tx: 0.13, ty: 1.5 }, { az: 0.08, el: 0.13, H: 2.6, W: 3.8, tx: 0.16, ty: 0.86 }],
   };
   async function monta() {
     const { crearEscena } = await import('./escena.js'); const E = await crearEscena(cv), S = E.S; let tl = null, eraVertical = null;
