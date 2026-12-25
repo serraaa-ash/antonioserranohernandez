@@ -1,0 +1,24 @@
+---
+import { u, NOMBRE } from '../data/sitio.js';
+---
+<footer class="pie">
+  <p>© {new Date().getFullYear()} {NOMBRE}, Sevilla</p>
+  <ul>
+    <li><a href={u('aviso-legal/')}>Aviso legal</a></li>
+    <li><a href={u('privacidad/')}>Privacidad</a></li>
+  </ul>
+  <details>
+    <summary>Avisos</summary>
+    <p>El portátil y el móvil 3D están modelados con código y no representan productos de ninguna marca. La frutería Gajo y la demo de pedidos son ejemplos con datos inventados. Las capturas de World Drive y WorldClaus son de los propios juegos: imágenes 3D © Google, mapas © colaboradores de OpenStreetMap.</p>
+  </details>
+</footer>
+<style is:global>
+.pie{background:#000;color:var(--texto);display:flex;flex-wrap:wrap;gap:10px 34px;align-items:baseline;padding:34px var(--m) 40px;font-size:16px}
+.pie ul{display:flex;gap:26px}
+.pie a,.pie summary{display:inline-block;padding:6px 0;cursor:pointer}
+.pie a{text-decoration-thickness:1px}
+.pie details{margin-left:auto}
+.pie details[open]{flex-basis:100%;margin-left:0}
+.pie details p{max-width:78ch;padding-top:8px}
+@media (max-width:640px){.pie details{margin-left:0;flex-basis:100%}}
+</style>

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../data/sitio.js';
+---
+<Base titulo="Página no encontrada. Antonio Serrano" indexar={false}>
+  <div class="lg"><h1>Aquí no hay nada</h1><p>La dirección no existe o la página ha cambiado de sitio.</p><p style="margin-top:26px"><a class="boton" data-t="Ir al inicio" href={u()}><span>Ir al inicio</span></a></p></div>
+</Base>
+<style is:global>.lg{max-width:800px;margin:0 auto;padding:clamp(130px,16vw,220px) var(--m) 120px}.lg h1{font-stretch:62%;font-size:clamp(52px,8vw,104px);line-height:.9;margin:0 0 20px}</style>

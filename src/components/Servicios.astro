@@ -1,0 +1,63 @@
+---
+import { TRASTIENDA } from '../data/sitio.js';
+---
+<section class="serv" id="servicios">
+  <div class="serv-fijo" id="serv-fijo">
+    <div class="pers sobre-azul" id="persiana">
+      <h2>Cuando bajas la persiana, tu web sigue abierta</h2>
+      <div class="cartel">
+        <h3>Webs a medida para pymes</h3>
+        <p>Modernas, rápidas y que se ven bien en móvil, tablet y ordenador. Tú me cuentas tu negocio y yo me encargo del resto.</p>
+        <p class="cartel-precio">Desde 150 €</p>
+      </div>
+      <span class="tirador" aria-hidden="true"></span>
+    </div>
+    <div class="tras" id="trastienda">
+      <h2>Y en la trastienda, lo repetitivo se hace solo</h2>
+      <ul class="baldas">
+        {TRASTIENDA.map(s => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+<style is:global>
+.pers,.tras{padding:clamp(88px,12svh,130px) var(--m) clamp(40px,7svh,76px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:100svh}
+.pers{--l:clamp(40px,5.8svh,56px);position:relative;background:var(--azul);color:#fff;overflow:hidden}
+.pers::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 calc(var(--l) - 3px),#0f2a7c calc(var(--l) - 3px) var(--l))}
+.pers h2{max-width:11.2em;font-size:clamp(58px,10.6vw,168px)}
+.cartel{position:relative;z-index:2;align-self:flex-end;width:min(100%,470px);background:#fff;color:#000;padding:26px 28px 24px;rotate:-1.6deg;margin-right:clamp(0px,4vw,70px);display:grid;gap:12px}
+.cartel h3{color:#000;font-stretch:80%;font-size:clamp(28px,2.5vw,38px);line-height:1}
+.cartel p{line-height:1.42}
+.cartel .cartel-precio{font-weight:800;font-stretch:62%;font-size:clamp(54px,5vw,76px);line-height:.9;letter-spacing:-.01em;border-top:4px solid #000;padding-top:16px}
+.tirador{position:absolute;z-index:3;left:0;right:0;bottom:0;height:20px;background:#0a1d5c}
+.tirador::before{content:"";position:absolute;left:50%;top:50%;width:120px;height:8px;translate:-50% -50%;background:#000}
+.tras{background:#000}
+.tras h2{max-width:10.5em}
+.baldas{display:grid;grid-template-columns:repeat(12,1fr);gap:0 28px}
+.baldas li{border-top:4px solid var(--hielo);padding:18px 0 0;display:grid;gap:10px;align-content:start}
+.baldas li:nth-child(1){grid-column:span 5}.baldas li:nth-child(2){grid-column:span 4}.baldas li:nth-child(3){grid-column:span 3}
+.baldas h3{font-stretch:62%;font-size:clamp(36px,3.7vw,58px);line-height:.94;letter-spacing:-.005em}
+.baldas p{max-width:38ch;font-size:clamp(17px,1.3vw,20px)}
+/* Con movimiento: la persiana sube y descubre la trastienda, que ya estaba detrás */
+.mueve .serv{height:215svh}
+.mueve .serv-fijo{position:sticky;top:0;height:100svh;overflow:clip}
+.mueve .pers,.mueve .tras{position:absolute;inset:0;min-height:0}
+.mueve .pers{z-index:2;will-change:transform}
+@media (max-width:899px){
+  .pers,.tras{padding-top:80px;padding-bottom:44px;gap:24px}
+  .pers h2{font-size:clamp(50px,15.6vw,92px)}
+  .pers::after{background:repeating-linear-gradient(180deg,transparent 0 calc(var(--l) - 2px),#0f2a7c calc(var(--l) - 2px) var(--l))}
+  .cartel{padding:20px 20px 18px;margin-right:0}
+  .tras h2{font-size:clamp(44px,12.6vw,82px)}
+  .baldas{display:block}.baldas li{border-top-width:3px;padding:12px 0 16px;gap:5px}
+  .baldas p{font-size:16px;line-height:1.42}
+}
+@media (max-width:899px) and (max-height:700px){.pers h2{font-size:48px}.tras h2{font-size:40px}.baldas p{font-size:15px}.cartel p:not(.cartel-precio){font-size:16px}}
+@media (min-width:900px) and (max-height:760px){.pers h2{font-size:min(8.6vw,19svh)}.tras h2{font-size:min(7.4vw,17svh)}.cartel{padding:18px 22px}.cartel .cartel-precio{padding-top:10px;font-size:50px}.pers,.tras{gap:22px}}
+@media (min-width:900px) and (max-height:616px){
+  .pers{flex-direction:row;align-items:flex-end;gap:40px}
+  .pers h2{flex:1;max-width:8em;align-self:flex-start}
+  .cartel{flex:none;width:min(36vw,430px)}
+  .baldas h3{font-size:34px}.baldas li{padding-top:12px;gap:6px}.baldas p{font-size:16px;line-height:1.42}
+}
+</style>

@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ArteVoz from '../../components/ArteVoz.astro';
+import ArteVideo from '../../components/ArteVideo.astro';
+import { PROYECTOS } from '../../data/proyectos.js';
+import { u, ESCRIBIR } from '../../data/sitio.js';
+export function getStaticPaths() {
+  return PROYECTOS.map((p, i) => ({ params: { slug: p.slug }, props: { p, sig: PROYECTOS[(i + 1) % PROYECTOS.length] } }));
+}
+const { p, sig } = Astro.props;
+---
+<Base titulo={`${p.nombre}. Antonio Serrano`} descripcion={p.resumen}>
+  <article class="px">
+    <header class="px-cab">
+      <a class="px-vuelta" href={u('#proyectos')}>Volver a proyectos</a>
+      <h1>{p.nombre}</h1>
+      <div class="px-res"><p>{p.resumen}</p>
+        <p class="px-acc">{p.precio && <strong>{p.precio}</strong>}{p.jugar ? <a class="boton" data-t={p.jugar[0]} href={p.jugar[1]} target="_blank" rel="noopener"><span>{p.jugar[0]}</span></a> : <a class="boton" data-t="Quiero algo así" href={ESCRIBIR}><span>Quiero algo así</span></a>}</p>
+      </div>
+    </header>
+    <div class:list={['px-img', 'on', { arte: !p.img }]} style={`view-transition-name:p-${p.slug}`}>
+      {p.img ? <Image src={p.img} alt={p.alt} widths={[640, 1000, p.img.width]} sizes="100vw" loading="eager" fetchpriority="high" /> : p.arte === 'voz' ? <ArteVoz /> : <ArteVideo />}
+    </div>
+    <div class="px-partes">
+      {p.partes.map(x => (
+        <section class:list={[{ con: x.img }]}>
+          <h2>{x.t}</h2><p>{x.d}</p>
+          {x.img && <figure><Image src={x.img} alt={x.alt} widths={[560, x.img.width]} sizes="(max-width:899px) 100vw, 60vw" /><figcaption>{x.pie}</figcaption></figure>}
+        </section>
+      ))}
+    </div>
+    <p class="px-hecho">Hecho con {p.hecho}.</p>
+    {p.creditos && <p class="px-cred">{p.creditos}</p>}
+    <a class="px-sig" href={u(`proyectos/${sig.slug}/`)}><span>Siguiente proyecto</span><b>{sig.nombre}</b></a>
+  </article>
+</Base>
+<style is:global>
+.px{background:#000}
+.px-cab{padding:clamp(110px,11vw,170px) var(--m) clamp(26px,3vw,44px)}
+.px-vuelta{display:inline-block;padding:8px 0;font-weight:600;color:var(--texto)}
+.px h1{font-stretch:62%;font-size:clamp(60px,12vw,196px);line-height:.86;letter-spacing:-.012em;margin:14px 0 clamp(22px,3vw,42px)}
+.px-res{display:flex;flex-wrap:wrap;gap:22px 60px;justify-content:space-between;align-items:flex-end}
+.px-res>p:first-child{max-width:48ch;font-size:clamp(19px,1.6vw,24px);line-height:1.42;color:var(--blanco)}
+.px-acc{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.px-acc strong{font-weight:800;font-stretch:62%;font-size:44px;line-height:1;color:#fff}
+.px-img{position:relative;overflow:hidden;background:#0a0f22}
+.px-img img{width:100%;height:auto;max-height:86svh;object-fit:cover}
+.px-img.arte{height:clamp(340px,60svh,640px)}
+.px-partes{padding:clamp(60px,8vw,120px) var(--m) 0;display:grid;gap:clamp(48px,6vw,92px)}
+.px-partes section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(28px,5vw,80px);align-items:start;border-top:4px solid var(--hielo);padding-top:20px}
+.px-partes h2{font-size:clamp(38px,4.4vw,72px);line-height:.92}
+.px-partes section>p{max-width:52ch;padding-top:6px;font-size:clamp(18px,1.4vw,21px)}
+.px-partes figure{grid-column:1/-1;margin-top:18px}
+.px-partes figure img{width:100%;height:auto}
+.px-partes figcaption{padding-top:10px;font-size:16px}
+.px-hecho{padding:clamp(56px,7vw,100px) var(--m) 0;color:#fff;font-weight:650;font-size:20px}
+.px-cred{padding:12px var(--m) 0;font-size:16px;max-width:92ch}
+.px-sig{display:block;margin-top:clamp(56px,7vw,100px);background:var(--azul);color:#fff;text-decoration:none;padding:clamp(34px,5vw,70px) var(--m)}
+.px-sig span{font-weight:600}
+.px-sig b{display:block;font-weight:800;font-stretch:62%;font-size:clamp(48px,8.4vw,136px);line-height:.92;letter-spacing:-.01em;transition:font-stretch .6s var(--abre)}
+@media (hover:hover) and (min-width:900px){.px-sig:hover b{font-stretch:80%}}
+@media (max-width:899px){.px-partes section{grid-template-columns:1fr}}
+</style>

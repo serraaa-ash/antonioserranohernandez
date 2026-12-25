@@ -1,16 +1,36 @@
+---
+import { u, MENU, ESCRIBIR } from '../data/sitio.js';
+---
+<header class="nav sobre-azul" id="nav">
+  <a class="nav-yo" href={u()}>Antonio Serrano</a>
+  <button class="nav-boton" type="button" aria-expanded="false" aria-controls="menu"><span>Menú</span></button>
+  <nav id="menu" aria-label="Principal">
+    <ul>
+      {MENU.map(([id, t]) => <li><a class="abre" data-t={t} href={u('#' + id)}><span>{t}</span></a></li>)}
+      <li><a class="boton nav-cta" data-t="Escríbeme" href={u('#contacto')}><span>Escríbeme</span></a></li>
+    </ul>
+  </nav>
+</header>
 <style is:global>
-#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--blue);z-index:60;box-shadow:none}
-.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px);background:var(--bg);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px Sora,sans-serif}
-.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);font-size:14px;box-shadow:none}
-.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.nav ul a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--mut);font-weight:500;transition:color .3s,background .3s}
-.nav ul a:hover{color:var(--ink);background:rgba(23,57,160,.12)}
-@media(max-width:760px){.nav ul li:not(:last-child){display:none}.logo span{display:none}}
+.nav{position:fixed;z-index:60;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 var(--m);color:#fff;transition:transform .45s var(--abre),background-color .25s}
+.nav.fondo{background:#000}
+.nav.fuera{transform:translateY(-101%)}
+.nav:focus-within{transform:none}
+.nav-yo{font-weight:800;font-stretch:88%;font-size:21px;letter-spacing:-.01em;text-decoration:none}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+.nav li a.abre{font-weight:600;font-size:17px;padding:12px 0;justify-items:center}
+.nav .nav-cta{min-height:46px;padding:0 20px;font-size:17px}
+.nav-boton{display:none}
+@media (max-width:899px){
+  .nav{height:64px}
+  .nav-boton{display:block;position:relative;z-index:2;background:#fff;color:#000;border:0;font-weight:700;font-size:16px;min-height:44px;padding:0 18px;cursor:pointer}
+  .nav-yo{position:relative;z-index:2}
+  .nav nav{position:fixed;inset:0;height:100dvh;background:#000;padding:96px var(--m) 28px;display:flex;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .5s var(--abre),visibility 0s .5s;overflow:auto}
+  .nav.abierto nav{visibility:visible;clip-path:inset(0);transition:clip-path .5s var(--abre)}
+  .nav.abierto,.nav.abierto.fuera{transform:none;background:none}
+  .nav ul{flex-direction:column;align-items:stretch;gap:0;width:100%;margin-block:auto 0}
+  .nav li a.abre{font-size:clamp(46px,14.5vw,68px);font-weight:800;line-height:1;padding:9px 0;justify-items:start;letter-spacing:-.01em}
+  .nav li a.abre span{font-stretch:62%}.nav li a.abre::after{font-stretch:80%}
+  .nav .nav-cta{margin-top:26px;min-height:60px;font-size:20px;width:100%}
+}
 </style>
-<div id="prog" aria-hidden="true"></div>
-<nav class="nav">
-  <a class="logo" href="#inicio"><b>AS</b><span>Antonio Serrano</span></a>
-  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#proceso">Cómo trabajo</a></li><li><a href="#demo">Demo</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a class="btn pri" href="#contacto" style="color:#fff">Contacto</a></li></ul>
-</nav>
-

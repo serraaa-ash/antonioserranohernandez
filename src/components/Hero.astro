@@ -1,36 +1,47 @@
-<style is:global>
-.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px max(5vw,18px) 60px;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero::after{content:none}
-.hgrid{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:800;letter-spacing:-.04em;line-height:.95}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ch{display:inline-block}
-.hero h1 .ln:last-child{color:transparent;-webkit-text-stroke:1.5px var(--ice)}
-.role{font:500 clamp(18px,2vw,22px) Sora,sans-serif;color:var(--ice);margin:22px 0 14px}
-.hero .lead{margin:0 0 30px}#rot{color:var(--ink)}.caret{display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.15em;background:var(--blue);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.pic{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:3/4;border-radius:16px;padding:0;border:1px solid var(--line);box-shadow:none}
-.chip{position:absolute;z-index:3;padding:9px 15px;border-radius:8px;background:rgba(10,13,24,.82);border:1px solid rgba(134,168,222,.3);font:700 13px Manrope,sans-serif;white-space:nowrap;box-shadow:none;animation:fl 4s ease-in-out infinite}.chip:nth-of-type(2){animation-delay:-1s}.chip:nth-of-type(3){animation-delay:-2s}.chip:nth-of-type(4){animation-delay:-3s}@keyframes fl{50%{translate:0 -12px}}
-@media(max-width:860px){.chip{font-size:12px;padding:6px 10px}.chip:nth-of-type(1){left:-8%!important;top:6%!important}.chip:nth-of-type(2){right:-8%!important;top:30%!important}.chip:nth-of-type(3){right:-8%!important;bottom:22%!important}.chip:nth-of-type(4){left:-8%!important;top:54%!important}}
-.pic img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block;filter:saturate(.9) contrast(1.05)}
-.pic .tag{position:absolute;left:-18px;bottom:28px;padding:10px 16px;border-radius:14px;background:rgba(10,13,24,.82);border:1px solid var(--line);font:500 14px Manrope,sans-serif;display:flex;gap:8px;align-items:center}
-.pic .tag i{width:9px;height:9px;border-radius:50%;background:#3dff9a;box-shadow:none}
-.scrollhint{position:absolute;z-index:2;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:1.5px solid var(--line);border-radius:20px}
-.scrollhint::before{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ice);animation:sh 1.8s var(--ease) infinite}
-@keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
-@media(max-width:860px){.hgrid{grid-template-columns:1fr}.pic{width:min(78%,320px);order:-1}.pic .tag{left:50%;translate:-50% 0;bottom:-16px;white-space:nowrap}.scrollhint{display:none}}
-</style>
-<header class="hero" id="inicio">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="hgrid">
-    <div>
-      <h1 id="htitle"><span class="ln">Antonio</span><span class="ln">Serrano</span></h1>
-      <p class="role"><span id="rot">Webs a medida</span> para pymes<span class="caret" aria-hidden="true"></span></p>
-      <p class="lead">Hago páginas web a medida y automatizo procesos de compra para que tu negocio funcione mejor y pierdas menos tiempo en tareas repetitivas. También me encargo del backend: APIs, bases de datos e integraciones.</p>
-      <div class="ctas"><a class="btn pri mag" href="#contacto">Escríbeme</a></div>
-    </div>
-    <div class="pic" id="pic"><img src="foto.jpg" alt="Foto de Antonio Serrano con traje azul marino" width="720" height="960"><div class="tag"><i></i>Disponible para proyectos</div>
-      <span class="chip" data-d="1.4" style="left:-22%;top:10%">Automatización</span><span class="chip" data-d="-1" style="right:-16%;top:26%">APIs y webhooks</span><span class="chip" data-d="1.8" style="right:-12%;bottom:30%">Webs a medida</span><span class="chip" data-d="-1.6" style="left:-14%;top:48%">IA</span></div>
+---
+import { Image } from 'astro:assets';
+import yo from '../assets/antonio.webp';
+import { u, PRECIO } from '../data/sitio.js';
+---
+<section class="hero sobre-azul" id="inicio">
+  <h1 id="nombre"><span class="n n1">Antonio</span> <span class="n n2">Serrano</span></h1>
+  <Image src={yo} alt="Antonio Serrano, con traje azul marino" widths={[420, 640, 864]} sizes="(max-width:899px) 86vw, 44vw" loading="eager" fetchpriority="high" class="hero-yo" id="yo" />
+  <div class="hero-pie">
+    <p class="hero-que">Hago webs para negocios y automatizo lo que hay detrás: pedidos, stock, facturas y avisos.</p>
+    <p class="hero-acc"><a class="boton negro" data-t="Escríbeme" href={u('#contacto')}><span>Escríbeme</span></a><a class="hero-precio" href={u('#servicios')}>{PRECIO}</a></p>
   </div>
-  <div class="scrollhint" aria-hidden="true"></div>
-</header>
-
+</section>
+<style is:global>
+/* Archivo: altura de mayúscula .686em. Con ese interlineado, la caja mide lo mismo que las letras. */
+.hero{--k:1;--w:calc((100cqw - 2*var(--m))*var(--k));--arriba:92px;--fa:calc(var(--w)/2.99);--fb:calc(var(--w)/4.6);position:relative;height:100svh;min-height:560px;max-height:1300px;background:var(--azul);color:#fff;overflow:clip;isolation:isolate;container-type:inline-size}
+.hero .n{position:absolute;left:var(--m);white-space:nowrap;line-height:.686;letter-spacing:-.01em;color:var(--blanco)}
+.hero .n1{top:var(--arriba);font-size:var(--fa);font-stretch:74%;z-index:1}
+.hero .n2{bottom:var(--m);font-size:var(--fb);font-stretch:119%;z-index:3}
+.hero .l{display:inline-block}
+.hero-yo{position:absolute;z-index:2;bottom:0;left:55%;height:min(calc(100% - 96px),calc(100cqw*.72));width:auto;max-width:none;transform:translateX(-50%)}
+.hero-pie{position:absolute;z-index:4;left:var(--m);right:var(--m);top:calc(var(--arriba) + var(--fa)*.686 + clamp(14px,2.4vh,26px));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.hero-pie>*{pointer-events:auto}
+.hero-que{font-size:clamp(17px,1.42vw,21px);line-height:1.36;font-weight:550;width:min(26ch,26cqw);color:#fff}
+.hero-acc{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hero-precio{font-weight:650;font-size:18px;padding:4px 0}
+@media (max-width:899px),(max-aspect-ratio:1/1){
+  .hero{--arriba:72px;--fa:calc(var(--w)/2.6);--fb:calc(var(--w)/2.62);--pie:clamp(206px,27svh,250px);height:100svh;min-height:600px}
+  .hero .n1{font-stretch:62%}
+  .hero .n2{font-stretch:62%;bottom:calc(var(--pie) + 14px)}
+  .hero-yo{left:50%;bottom:var(--pie);height:min(calc(100% - var(--pie) - var(--arriba) - var(--fa)*.3),calc(100cqw*1.16))}
+  .hero-pie{top:auto;left:0;right:0;bottom:0;height:var(--pie);background:#000;flex-direction:column;justify-content:center;gap:18px;padding:18px var(--m) 20px;pointer-events:auto}
+  .hero-que{width:auto;max-width:34ch;font-size:clamp(18px,4.9vw,23px)}
+  .hero-acc{flex-direction:row;align-items:center;gap:22px}
+  .hero-acc .boton.negro{background:var(--blanco);color:#000}
+}
+@media (min-width:900px) and (min-aspect-ratio:2/1){.hero{--fa:calc(var(--w)/3.7);--fb:calc(var(--w)/4.75)}.hero .n1{font-stretch:95%}.hero .n2{font-stretch:123%}.hero-que{width:min(35ch,27cqw);font-size:17px}}
+/* Ventanas bajas y anchas: el nombre a la izquierda y el texto en una columna a la derecha */
+@media (min-width:900px) and (max-height:616px),(min-width:900px) and (min-aspect-ratio:23/10){
+  .hero{--k:.71;--arriba:84px;--fa:calc(var(--w)/3.6);--fb:calc(var(--w)/3.7);min-height:430px}
+  .hero .n1{font-stretch:92%}.hero .n2{font-stretch:93%;bottom:26px}
+  .hero-yo{left:47%;height:calc(100% - 78px)}
+  .hero-pie{left:auto;top:auto;bottom:26px;width:24.5cqw;flex-direction:column;justify-content:flex-end;gap:20px}
+  .hero-que{width:auto;font-size:clamp(17px,1.5vw,22px)}
+  .hero-acc{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 20px}
+}
+</style>

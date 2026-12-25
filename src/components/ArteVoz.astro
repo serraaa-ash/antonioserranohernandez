@@ -1,0 +1,27 @@
+---
+/* Onda de una llamada dibujada con barras. No es un audio real: es un dibujo. */
+const n = 44;
+const barras = Array.from({ length: n }, (_, i) => {
+  const e = Math.sin((i + 0.5) / n * Math.PI);
+  return Math.round(14 + e * 70 * Math.abs(Math.sin(i * 0.62) * 0.65 + Math.cos(i * 0.31 + 1) * 0.35) + (i % 3) * 4);
+});
+const habla = Array.from({ length: 58 }, (_, i) => { const e = Math.min(1, i / 7, (57 - i) / 9); return Math.round(10 + 88 * e * Math.abs(Math.sin(i * 0.71) * 0.6 + Math.cos(i * 0.37 + 0.6) * 0.45)); });
+---
+<div class="arte-voz" role="img" aria-label="Dibujo de una llamada: el cliente pide mesa y la reserva queda apuntada">
+  <div class="av-onda" aria-hidden="true">{barras.map(b => <i style={`--b:${b}%`} />)}</div>
+  <div class="av-txt" aria-hidden="true"><p>Una mesa para cuatro, el viernes a las nueve y media</p><div class="av-fila"><div class="av-habla">{habla.map((v, i) => <i style={`--v:${v}%;--i:${i}`} />)}</div><p>Viernes, 21:30<br>4 personas<br>Apuntada</p></div></div>
+</div>
+<style is:global>
+.arte-voz{position:absolute;inset:0;background:var(--hielo);color:#000;overflow:hidden}
+.av-onda{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:14px 0}
+.av-onda i{height:max(3px,1.15%);width:var(--b);background:#000}
+.av-txt{position:absolute;inset:0;opacity:0;transition:opacity .25s;background:var(--hielo);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.6vw,38px)}
+.av-txt p{font-weight:800;line-height:.95;letter-spacing:-.01em;color:#000}
+.av-txt>p{font-stretch:62%;font-size:clamp(38px,6.1vw,96px);max-width:11.5em}
+.av-fila p{flex:none;font-stretch:100%;font-size:clamp(18px,1.9vw,28px);line-height:1.22;background:#fff;padding:.8em 1em}
+.on .av-txt{opacity:1;transition:opacity .4s .22s}
+.av-fila{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+.av-habla{flex:1;min-width:0;height:clamp(70px,17svh,170px);display:flex;gap:clamp(1px,.28vw,5px);align-items:center}
+.av-habla i{flex:1;height:var(--v);background:#000;transform:scaleY(.06);transition:transform .2s}
+.on .av-habla i{transform:none;transition:transform .5s var(--abre) calc(.25s + var(--i)*14ms)}
+</style>

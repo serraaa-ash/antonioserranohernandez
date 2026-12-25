@@ -1,20 +1,22 @@
 ---
-import Base from "./Base.astro";
-const { title } = Astro.props;
+import Base from './Base.astro';
+import { u } from '../data/sitio.js';
+const { title, descripcion } = Astro.props;
 ---
-<Base>
-  <style is:global>
-    .lg{max-width:760px;margin:0 auto;padding:110px max(5vw,18px) 80px}
-    .lg a.back{color:var(--ice);text-decoration:none;border-bottom:1px solid var(--line)}
-    .lg h1{font-size:clamp(34px,5vw,52px);margin:28px 0 24px}
-    .lg h2{font-size:22px;margin:34px 0 10px}
-    .lg p,.lg li{color:var(--mut);font-size:16px}
-    .lg strong{color:var(--ink)}
-  </style>
-  <main class="lg">
-    <a class="back" href="../">Volver al portfolio</a>
+<Base titulo={`${title}. Antonio Serrano`} descripcion={descripcion} indexar={false}>
+  <div class="lg">
+    <a class="px-vuelta" href={u()}>Volver al inicio</a>
     <h1>{title}</h1>
     <slot />
-    <p style="margin-top:40px;font-size:13px">Última actualización: diciembre de 2026.</p>
-  </main>
+    <p class="lg-f">Última actualización: diciembre de 2026.</p>
+  </div>
 </Base>
+<style is:global>
+.lg{max-width:800px;margin:0 auto;padding:clamp(110px,11vw,160px) var(--m) 90px}
+.lg .px-vuelta{display:inline-block;padding:8px 0;font-weight:600}
+.lg h1{font-stretch:62%;font-size:clamp(52px,8vw,104px);line-height:.9;margin:12px 0 30px}
+.lg h2{font-stretch:88%;font-size:26px;line-height:1.15;letter-spacing:0;margin:38px 0 10px}
+.lg ul{list-style:disc;padding-left:1.2em;display:grid;gap:8px}
+.lg strong{color:#fff}
+.lg-f{margin-top:44px;font-size:16px}
+</style>

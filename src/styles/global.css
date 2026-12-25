@@ -1,0 +1,47 @@
+@font-face{font-family:Archivo;src:url('../assets/fuentes/archivo.woff2') format('woff2');font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --azul:#1739a0; --azul-hondo:#102a78; --negro:#000; --blanco:#f4f6fc; --hielo:#86a8de; --texto:#c6d1ec;
+  --m:clamp(16px,2.3vw,34px);
+  --abre:cubic-bezier(.22,.9,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:0;background:var(--negro)}
+html.lenis,html.lenis body{height:auto}
+body{margin:0;background:var(--negro);color:var(--texto);font:430 clamp(17px,1.25vw,19px)/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,fieldset,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+img,svg,canvas{display:block;max-width:100%}
+h1,h2,h3{color:var(--blanco);font-weight:800;text-wrap:balance}
+h2{font-stretch:62%;font-size:clamp(54px,9.4vw,146px);line-height:.88;letter-spacing:-.01em}
+h3{font-stretch:88%;font-size:clamp(25px,2.2vw,34px);line-height:1.08;letter-spacing:-.012em}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--hielo);color:#000}
+:focus-visible{outline:3px solid var(--hielo);outline-offset:3px}
+.sobre-azul :focus-visible,.sobre-azul:focus-visible{outline-color:#fff}
+
+.saltar{position:fixed;left:var(--m);top:-80px;z-index:120;background:#fff;color:#000;padding:12px 18px;font-weight:700}
+.saltar:focus{top:12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Botón: la palabra se ensancha al pasar por encima; el hueco ya está reservado para que nada se mueva */
+.boton{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border:0;background:var(--blanco);color:#000;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;line-height:1.1;text-align:center}
+.boton span,.abre span{grid-area:1/1;font-stretch:100%;transition:font-stretch .35s var(--abre)}
+.boton::after,.abre::after{content:attr(data-t);grid-area:1/1;font-stretch:118%;visibility:hidden;height:0;overflow:hidden}
+.boton.negro{background:#000;color:#fff}
+.boton.hueco{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.abre{display:inline-grid;text-decoration:none}
+@media (hover:hover){.boton:hover span,.abre:hover span{font-stretch:118%}}
+.boton:focus-visible span,.abre:focus-visible span{font-stretch:118%}
+.boton[disabled]{opacity:.55;cursor:default}
+
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.9,.24,1)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
